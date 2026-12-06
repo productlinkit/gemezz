@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Rewards - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body>
+<div class="rew-tabs"><div class="wrap" id="tabs">
+  <a data-t="all" class="active" data-i18n="common.all"></a><a data-t="balance" data-i18n="rw.balance"></a><a data-t="gadget" data-i18n="rw.gadget"></a><a data-t="special" data-i18n="rw.special"></a>
+</div></div>
+<main class="wrap"><div class="reward-grid" id="grid"></div></main>
+<script>
+Shell({ back: 'profile.html', title: t('rw.title'), nav: 'profile' });
+const render = tb => $('#grid').innerHTML = REWARDS.filter(r => tb === 'all' || r.tab === tb).map(RewardCard).join('');
+$('#tabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; $('#tabs').querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a)); render(a.dataset.t); };
+render('all');
+</script>
+</body>
+</html>

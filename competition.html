@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Competition - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body>
+<div class="comp-head"><div class="wrap">
+  <div class="seg"><a href="competition.html" class="active" data-i18n="comp.competition"></a><a href="competition-winner.html" data-i18n="comp.winner"></a></div>
+  <div class="tabs" id="tabs" role="tablist"><a data-t="current" class="active" data-i18n="comp.current"></a><a data-t="soon" data-i18n="comp.soon"></a><a data-t="finish" data-i18n="comp.finish"></a></div>
+</div></div>
+<main class="wrap" id="list"></main>
+<script>
+Shell({ nav: 'competition' });
+const EMPTY = 'https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png';
+const fmtDate = ms => new Date(ms).toLocaleString(LANG === 'my' ? 'my-MM' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yangon' });
+let tab = 'current', timer = null;
+function render(tb) {
+  tab = tb;
+  const items = COMPETITIONS[tb];
+  $('#list').innerHTML = items.length
+    ? items.map(c => `<article class="card comp-card"><div class="winner-top"><img src="${c.img}" alt=""><div>
+        ${tb === 'current' ? `<span class="tag live">${t('home.live')}</span> ` : ''}<span class="tag">${t('period.' + c.period)}</span>
+        <h3>${esc(tl(c.title))}</h3><p>${t('common.range', { a: fmtDate(c.startsAt), b: fmtDate(c.endsAt) })}</p>
+        <p>${tb === 'finish' ? '' : `${tb === 'current' ? t('home.endsIn') : t('home.startsIn')} <b data-until="${tb === 'current' ? c.endsAt : c.startsAt}"></b>`}</p></div></div>
+        ${tb === 'current' ? `<button class="btn-gold" data-play="${c.gameIds[0]}">${ICON('play')}${t('home.playNow')}</button>` : ''}</article>`).join('')
+    : `<div class="empty"><img src="${EMPTY}" alt="">${t('comp.notFound')}</div>`;
+  tick();
+}
+function tick() { document.querySelectorAll('[data-until]').forEach(el => { el.textContent = hms(+el.dataset.until - Date.now()); }); }
+setInterval(tick, 1000);
+$('#tabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; $('#tabs').querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a)); render(a.dataset.t); };
+render('current');
+</script>
+</body>
+</html>

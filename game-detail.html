@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Game - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="card detail-card">
+    <div class="shots"><div class="shots-track" id="track"></div><div id="rib"></div></div>
+    <div class="shots-dots" id="dots"></div>
+    <div class="info-box"><h2 id="gName"></h2><small id="gMeta"></small></div>
+    <button class="btn-gold lg" id="playBtn"></button>
+  </div>
+  <div class="lb-strip"><h2 class="sec-title" data-i18n="lb.game"></h2><a href="#" id="lbMore" class="btn-more" data-i18n="common.seeMore"></a></div>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="gd.more"></h2><a href="#" id="moreGames" class="btn-more" data-i18n="common.seeAll"></a></div>
+  <div class="game-grid" id="others"></div>
+</main>
+<script>
+const g = gameById(qs('id')) || GAMES[0];
+document.title = g.name + ' - Gemezz';
+Shell({ back: 'index.html', title: g.name, nav: 'games' });
+const shots = SHOTS[g.name] || [g.icon];
+$('#track').innerHTML = shots.map((s, i) => `<img src="${s}" alt="" ${i ? 'loading="lazy"' : ''}>`).join('');
+$('#rib').innerHTML = Ribbons(g);
+$('#dots').innerHTML = shots.length > 1 ? shots.map(() => '<span></span>').join('') : '';
+let si = 0; const show = n => { si = n; $('#track').style.transform = `translateX(-${n * 100}%)`; [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n)); };
+[...$('#dots').children].forEach((d, k) => d.onclick = () => show(k)); show(0);
+if (shots.length > 1 && !reducedMotion()) setInterval(() => show((si + 1) % shots.length), 3500);
+$('#gName').textContent = g.name; $('#gMeta').textContent = t('cat.' + g.genre);
+$('#playBtn').innerHTML = ICON('play') + t('common.play');
+$('#playBtn').onclick = e => playGame(g, e);
+if (qs('play') && USER.loggedIn) toast(t('gd.launching', { name: g.name }));
+$('#lbMore').href = ROUTES.gameLeaderboard(g.id);
+$('#moreGames').href = ROUTES.games(g.genre);
+$('#others').innerHTML = gamesIn(g.genre).filter(x => x.id !== g.id).slice(0, 4).map(x => GameCard(x)).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Games - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="search-bar"><a href="search.html" class="search-box fake"><span data-i18n="s.placeholder"></span><span id="sIc"></span></a></div>
+  <div class="cat-slider" id="catSlider" style="margin-top:8px"></div>
+  <div class="game-grid" id="gameGrid"></div>
+  <button class="load-more" id="more" data-i18n="common.loadMore"></button>
+</main>
+<script>
+Shell({ nav: 'games' });
+$('#sIc').innerHTML = ICON('search');
+let list = [], shown = 0; const STEP = 12;
+function more() {
+  $('#gameGrid').insertAdjacentHTML('beforeend', list.slice(shown, shown + STEP).map(g => GameCard(g)).join(''));
+  shown += STEP; $('#more').hidden = shown >= list.length;
+}
+function pick(cat) {
+  history.replaceState(null, '', cat === 'All' ? 'games.html' : ROUTES.games(cat));
+  list = cat === 'All' ? GAMES : gamesIn(cat); shown = 0; $('#gameGrid').innerHTML = ''; more();
+}
+const start = qs('category') || 'All';
+$('#catSlider').innerHTML = CategoryPills(start, pick, { cats: ['All', ...CATEGORIES.map(c => c.name)] });
+$('#more').onclick = more;
+pick(start);
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/config/daily-reward.config.js"></script>
+<script src="assets/js/api/daily-reward.js"></script>
+<script src="assets/js/daily-reward.js"></script>
+<script src="assets/js/config/randomizer.config.js"></script>
+<script src="assets/js/randomizer.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section id="hero" aria-live="off"></section>
+  <button class="random-btn" id="randomBtn">
+    <span class="rb-copy"><b data-i18n="home.random"></b><small data-i18n="home.randomSub"></small></span>
+    <span class="reel" id="randomReel" aria-hidden="true"></span>
+  </button>
+  <section class="card dr-card" id="dailyReward"></section>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="home.trending"></h2><a href="games.html?category=Top%20Chart" class="btn-more" data-i18n="common.seeAll"></a></div>
+  <div class="trend-row" id="trendRow"></div>
+  <div class="dots" id="trendDots" aria-hidden="true"></div>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="rw.title"></h2><a href="reward.html" class="btn-more" data-i18n="common.seeAll"></a></div>
+  <div class="promo-row" id="rewardRow"></div>
+  <div class="dots" id="rewardDots" aria-hidden="true"></div>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="home.allGames"></h2><a href="#" id="catMore" class="btn-more" data-i18n="common.seeAll"></a></div>
+  <div class="cat-slider" id="catSlider"></div>
+  <div class="game-grid" id="gameGrid"></div>
+</main>
+<script>
+Shell({ nav: 'home', float: true });
+
+/* 2. Competition hero: live → countdown to end; none live → countdown to the next one */
+const fmtDate = ms => new Date(ms).toLocaleDateString(LANG === 'my' ? 'my-MM' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Yangon' });
+let heroTimer = null;
+function renderHero() {
+  clearInterval(heroTimer);
+  const live = activeCompetition();
+  const c = live || COMPETITIONS.soon.find(x => x.startsAt > Date.now());
+  if (!c) {
+    $('#hero').innerHTML = `<div class="hero empty-hero"><h2>${t('home.noComp')}</h2><div class="meta"><p>${t('home.noCompSub')}</p></div>
+      <div class="hero-actions"><a href="${ROUTES.competition}" class="btn-outline">${t('home.schedule')}</a></div></div>`;
+    return;
+  }
+  const games = c.gameIds.map(gameById).filter(Boolean), target = live ? c.endsAt : c.startsAt;
+  $('#hero').innerHTML = `<div class="hero">
+    <img class="bg" src="${c.img}" alt="" fetchpriority="high">
+    <div class="hero-top">${live ? `<span class="live-pill">${t('home.live')}</span>` : '<span></span>'}<span class="period-pill">${t('period.' + c.period)}</span></div>
+    <div class="hero-body">
+      <h2>${esc(tl(c.title))}</h2>
+      <div class="meta"><p>${t('common.range', { a: fmtDate(c.startsAt), b: fmtDate(c.endsAt) })}</p>
+        <p>${t('home.entry')}: <b>${esc(tl(c.entry))}</b></p><p>${t('home.prize')}: <b>${esc(tl(c.prize))}</b></p></div>
+      <div class="countdown" role="timer" aria-label="${live ? t('home.endsIn') : t('home.startsIn')}"><span class="lbl">${live ? t('home.endsIn') : t('home.startsIn')}</span>
+        ${['d', 'h', 'm', 's'].map(u => `<div class="cd-box"><b data-cd="${u}">00</b><small>${t('units.' + u)}</small></div>`).join('')}</div>
+      <div class="hero-actions">
+        ${live ? `<button class="btn-gold" data-play="${games[0].id}">${ICON('play')}${t('home.playNow')}</button>` : ''}
+        <a href="${ROUTES.competition}" class="btn-outline">${t('home.schedule')}</a>
+      </div>
+    </div></div>`;
+  const tickHero = () => {
+    const left = target - Date.now();
+    if (left <= 0) return renderHero();
+    const x = splitTime(left);
+    for (const u of ['d', 'h', 'm', 's']) {
+      const el = $(`[data-cd="${u}"]`), v = pad2(x[u]);
+      if (el.textContent !== v) { el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+    }
+  };
+  tickHero(); heroTimer = setInterval(tickHero, 1000);
+}
+renderHero();
+
+/* 3. Daily reward */
+DailyReward.mount($('#dailyReward'));
+
+/* 4. Random game */
+// Slot-machine window: two real game icons either side of the dice
+{ const pool = GAMES.slice().sort(() => Math.random() - .5); let n = 2;
+  $('#randomReel').innerHTML = `<img src="${pool[0].icon}" alt=""><span class="q">${ICON('dice')}</span><img src="${pool[1].icon}" alt="">`;
+  // idle "spin": the side icons roll to new games every few seconds
+  if (!reducedMotion()) setInterval(() => {
+    $('#randomReel').querySelectorAll('img').forEach((img, k) => setTimeout(() => {
+      img.src = pool[n++ % pool.length].icon; img.classList.remove('roll'); void img.offsetWidth; img.classList.add('roll');
+    }, k * 180));
+  }, 2600); }
+$('#randomBtn').onclick = () => Randomizer.open();
+
+/* 5. Trending */
+$('#trendRow').innerHTML = GAMES.filter(g => g.isHot).slice(0, 8).map(TrendCard).join('');
+Slider($('#trendRow'), { dots: $('#trendDots'), interval: 3500, middle: true });
+
+/* 6. Rewards: the animated prize banners from the original home page */
+$('#rewardRow').innerHTML = HOME_REWARDS.map((src, i) =>
+  `<a href="reward.html" class="promo"><img src="${src}" alt="${t('rw.title')}" loading="${i ? 'lazy' : 'eager'}" width="320" height="150"></a>`).join('');
+Slider($('#rewardRow'), { dots: $('#rewardDots'), interval: 4500 });
+
+/* 7. Game grid by category */
+function renderGames(cat) {
+  $('#catMore').href = ROUTES.games(cat);
+  $('#gameGrid').innerHTML = gamesIn(cat).slice(0, 10).map(g => GameCard(g, cat === 'Top Chart' ? null : cat)).join('');
+}
+$('#catSlider').innerHTML = CategoryPills('Top Chart', renderGames);
+renderGames('Top Chart');
+</script>
+</body>
+</html>

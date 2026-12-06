@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Sign in - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body class="auth">
+<div class="auth-top">
+  <div style="display:flex;justify-content:flex-end;margin:-16px 0 0"><div id="langSlot"></div></div>
+  <a href="index.html"><img class="logo-w" src="assets/images/logo-gemezz.png" alt="Gemezz" width="158" height="72"></a>
+  <div class="auth-collage"><img src="https://demo.gemezz.mobi/assets/web_frontend/images/bg-login.png" alt=""><p data-i18n="auth.tagline"></p></div>
+</div>
+<main class="wrap"><form class="card auth-card">
+  <h1 style="font-size:20px;margin-bottom:16px" data-i18n="auth.signIn"></h1>
+  <input class="field" type="text" data-i18n-ph="auth.user" autocomplete="username">
+  <input class="field" type="password" data-i18n-ph="auth.password" autocomplete="current-password">
+  <a href="forgot-password.html" class="link-sm" data-i18n="auth.forgot"></a>
+  <button class="btn-gold lg" type="submit" data-i18n="auth.signIn"></button>
+  <p class="auth-foot"><span data-i18n="auth.noAccount"></span> <a href="register.html" data-i18n="auth.signUp"></a></p>
+</form></main>
+<script>
+const authNav = true;
+if (authNav) document.body.insertAdjacentHTML('beforeend', BottomNav('profile'));
+$('#langSlot').innerHTML = LangSwitch();
+applyI18n();
+// Prototype only: any submit "logs in" the demo player
+document.querySelector('form').onsubmit = e => { e.preventDefault(); if (true) { USER.loggedIn = true; saveUser(); location.href = ROUTES.home; } };
+</script>
+</body>
+</html>

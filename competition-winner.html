@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Winner - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</head>
+<body>
+<div class="comp-head"><div class="wrap">
+  <div class="seg"><a href="competition.html" data-i18n="comp.competition"></a><a href="competition-winner.html" class="active" data-i18n="comp.winner"></a></div>
+  <div class="tabs" id="tabs"><a data-t="Daily" class="active" data-i18n="period.Daily"></a><a data-t="Weekly" data-i18n="period.Weekly"></a><a data-t="Monthly" data-i18n="period.Monthly"></a></div>
+</div></div>
+<main class="wrap">
+  <div class="filter-row">
+    <label class="date"><input type="date" data-i18n-aria="comp.startDate"></label>
+    <label class="date"><input type="date" data-i18n-aria="comp.endDate"></label>
+    <button id="findBtn" data-i18n-aria="common.search"></button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+Shell({ nav: 'competition' });
+$('#findBtn').innerHTML = ICON('search');
+const coinBig = n => A(`assets/web_frontend/JPG_old/Koin-gemezz-animate-200x140-sekali-${n}-poin.jpg`);
+function render(period) {
+  const items = WINNERS.filter(w => w.period === period);
+  $('#list').innerHTML = items.length ? items.map(w => `
+    <article class="card winner-card">
+      <div class="winner-top"><img src="${w.img}" alt=""><div><h3>${esc(w.game)}</h3><p>${t('comp.date', { d: w.date })}</p><span class="tag">${t('period.' + w.period)}</span></div></div>
+      <div class="podium">${w.podium.map(([name, pts, r]) => `
+        <div class="p"><img class="coinimg" src="${coinBig(pts)}" alt="" loading="lazy"><img class="flag" src="${IMG('winner-' + r + '.png')}" alt="${r}">
+          <div class="who"><img src="${IMG('img_people_0' + r + '.png')}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(name)}</b><small>${COIN('sm')}${pts}</small></div></div>
+        </div>`).join('')}</div>
+    </article>`).join('')
+  : `<div class="empty"><img src="https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png" alt="">${t('comp.winnerNotFound')}</div>`;
+}
+$('#tabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; $('#tabs').querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a)); render(a.dataset.t); };
+render('Daily');
+</script>
+</body>
+</html>

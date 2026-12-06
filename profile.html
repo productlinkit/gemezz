@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Profile - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/config/daily-reward.config.js"></script>
+<script src="assets/js/api/daily-reward.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section class="card pf-hero"><span class="avatar-btn"><span id="pfInit"></span></span>
+    <div><h1 id="pfName" style="font-size:18px"></h1><div class="points" id="pfPoints"></div></div></section>
+  <div class="pf-stats">
+    <div><b id="pfStreak">…</b><small data-i18n="pf.streak"></small></div>
+    <div><b id="pfWin"></b><small data-i18n="pf.win"></small></div>
+    <div><b id="pfLose"></b><small data-i18n="pf.lose"></small></div>
+  </div>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="pf.badges"></h2></div>
+  <div class="badges" id="pfBadges"><p class="dr-caption" data-i18n="pf.noBadges"></p></div>
+  <div class="sec-head"></div>
+  <ul class="card pf-list" id="pfList"></ul>
+</main>
+<script>
+if (!USER.loggedIn) location.replace(ROUTES.login);
+Shell({ nav: 'profile' });
+$('#pfInit').textContent = USER.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+$('#pfName').textContent = USER.name;
+$('#pfPoints').innerHTML = COIN() + fmt(USER.point);
+$('#pfWin').textContent = USER.win; $('#pfLose').textContent = USER.lose;
+DailyRewardAPI.status().then(s => {
+  $('#pfStreak').textContent = t('pf.days', { n: s.currentStreak });
+  if (s.badges.length) $('#pfBadges').innerHTML = s.badges.map(b => `<span class="badge">${ICON('medal')}${t('badge.' + b)}</span>`).join('');
+}).catch(() => {});
+const row = (ic, label, attrs, end = ICON('next')) => `<li><${attrs.startsWith('href') ? 'a' : 'button'} ${attrs}>${ICON(ic)}${label}<span class="end">${end}</span></${attrs.startsWith('href') ? 'a' : 'button'}></li>`;
+$('#pfList').innerHTML = [
+  row('gift', t('pf.rewards'), `href="${ROUTES.reward}"`),
+  row('trophy', t('pf.results'), `href="${ROUTES.winner}"`),
+  row('help', t('pf.howTo'), 'id="pfHow"'),
+  row('bell', t('common.notifications'), `href="${ROUTES.notif}"`),
+  row('globe', t('pf.language'), 'id="pfLang"', `${I18N[LANG]['lang.name']}${ICON('next')}`),
+  row('logout', t('pf.logout'), 'id="pfOut"', ''),
+].join('');
+$('#pfHow').onclick = () => openIntro();
+$('#pfLang').onclick = () => setLang(LANG === 'en' ? 'my' : 'en');
+$('#pfOut').onclick = () => { USER.loggedIn = false; saveUser(); location.href = ROUTES.home; };
+</script>
+</body>
+</html>
