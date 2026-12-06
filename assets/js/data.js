@@ -55,12 +55,12 @@ const GAMES_RAW = {
   'Puzzle': 'Tetris|1691483718_1509523958.jpg;Plumber|1691483695_1509523372.jpg;Ludo board game|1691483650_1527135572.jpg;Dentist Doctor Teeth|1691482926_1526471465.jpg;COLOR BOX|1635404756_1580212226.jpg;Alien Jump|1635404639_1579858341.jpg;Color Maze|1635404781_1589373674.jpg;blockit|1687493710_1589371985.png;swipe Match Game|1635405437_1589374936.jpg;Gamjump|1686803452_1589374130.png;Dash Man|1635404866_1592292696.jpg;monstermatch|1606365516_1590144100.jpg',
   'PVP': 'Tic Tac Toe Multiplayer|1606371459_1606304447.jpg;Jun Ken Po Multiplayer|1608180094_1603769722.png;Ludo Star|1760004222_1760004222.png;Ludo World|1748839038_1748839038.png',
   'Arcade': 'Tower Mania|1691483670_1505724868.jpg;Colored Circle|1691484645_1494932411.jpg;Ninja Clan|1691482896_1509525119.jpg;Wood Worker|1691483487_1506335191.jpg;XLAB Colors|1526469238_1526469238.jpg;Fast Dot|1524575617_1524575617.gif;Pepper the Chicken|1526471371_1526471371.jpg;Rocket Space|1526470370_1526470370.jpg;Rolling Panda|1700018860_1526561984.jpg;Space Trip|1526560878_1526560878.png;Candy Candy|1695111750_1538727396.jpg;Gear Escape|1538722478_1538722478.png',
-  'Racing': 'Traffic Car|1691483459_1526469630.jpg;Moto Fury|1691482090_1505731709.jpg;chase racing car|1691482068_1576657192.jpg;Speedlust Driver|1691483399_1573732332.jpg;Driver Highway|1629087669_1580990651.jpg;Car Racing Challenge|1580392255_1580392255.png;Angry Sharks|1719161441_1719161441.png;Drifting Mania|1683106801_1683106801.png;Zombie Road|1746154215_1746154215.png;Drag Racing City|1744188084_1744188084.png;Street Driver|1746155076_1746155076.png;Moto Race City|1763351719_1763351719.png',
+  'Racing': 'Traffic Car|1691483459_1526469630.jpg;Moto Fury|1691482090_1505731709.jpg;Chase Racing Car|1691482068_1576657192.jpg;Speedlust Driver|1691483399_1573732332.jpg;Driver Highway|1629087669_1580990651.jpg;Car Racing Challenge|1580392255_1580392255.png;Angry Sharks|1719161441_1719161441.png;Drifting Mania|1683106801_1683106801.png;Zombie Road|1746154215_1746154215.png;Drag Racing City|1744188084_1744188084.png;Street Driver|1746155076_1746155076.png;Moto Race City|1763351719_1763351719.png',
   'Sport': 'Tom Runner|1691483431_1590651371.jpg;Urban Soccer|1691483742_1547821676.jpg;Gravity soccer|1691482618_1603885615.jpg;Catch a Ball|1691483345_1601987033.jpg;Cricket Hero|1683105669_1683105669.png;pongbiz|1606139637_1606139637.png;Tennis Open 2022|1691484250_1683109029.jpg;Football Brawl|1691483892_1683108636.jpg;Hoop Star HD|1731574795_1731574795.jpg;Tiny Football Cup|1696837946_1696837946.png;Archery Master|1760001489_1760001489.png;MMA Super Fight|1759202041_1759202041.png;Dunk Jump|1691482945_1538655285.jpg;Basketball|1691483309_1592291476.jpg',
   'Card': 'Mahjong Master 2|1691482874_1505460158.jpg;Treasure Ninja|1691482129_1494994742.jpg;Freecell Solitaire|1691482560_1527071188.jpg;Lucky Vegas Roulette|1696836753_1696836753.png',
   'Shooting': 'Treze GUN|1691482153_1538650934.jpg;Pixel Shooter|1691481917_1524577673.jpg;Air Fight|1691482173_1573731732.jpg;TrezeB Bounce|1691481946_1547810580.jpg;Random Stop|1620394137_1617365987.png;switch color|1611756463_1611583376.png;Spaceship wars|1700044063_1632487506.jpg;Sky Knight|1629087697_1624619777.jpg;Laser Adventures|1696836418_1696836418.png;Demon Killer|1696834180_1696834180.png;Shoot Tuku|1702007023_1702007023.jpg;Road Madness|1696837592_1696837592.png',
   'Strategy': 'Cake Design|1691482407_1509522704.jpg;Battleship War|1691481967_1509522180.jpg;Intergalactic Wars|1700124134_1573730030.jpg;Plant Evolution|1527134968_1527134968.png;rocket control|1611240259_1605078160.png;Poly Ship|1592293656_1592293656.png;zombie smash|1610636083_1605085653.png;swipe the arrows|1610720472_1605084662.png;surf crazy|1608096049_1605178604.png;falling dots|1611813913_1605176618.png;flying robot|1606309840_1606309840.png;10 Seconds|1605792194_1605792194.png',
-  'Platformer': 'Drip Drop|1505726548_1505726548.jpg;Jump With Justin|1691482835_1505459093.jpg;Squirel Hop|1687494427_1589887871.png;Hop hop Kangaroo|1691483373_1548410539.jpg;Infinity Neon Blocks|1629894722_1608532586.jpg;Jago|1691483765_1608209210.jpg;Blue Ball|1622700860_1617084041.png;Fast Ball|1623306547_1617081844.png;Ring|1623673470_1617362568.png;Rocket Fast|1700043989_1617281253.jpg;Twin Balls|1635405560_1629810379.jpg;Exact Jump|1622191236_1617629846.png',
+  'Platformer': 'Drip Drop|1505726548_1505726548.jpg;Jump With Justin|1691482835_1505459093.jpg;Squirrel Hop|1687494427_1589887871.png;Hop hop Kangaroo|1691483373_1548410539.jpg;Infinity Neon Blocks|1629894722_1608532586.jpg;Jago|1691483765_1608209210.jpg;Blue Ball|1622700860_1617084041.png;Fast Ball|1623306547_1617081844.png;Ring|1623673470_1617362568.png;Rocket Fast|1700043989_1617281253.jpg;Twin Balls|1635405560_1629810379.jpg;Exact Jump|1622191236_1617629846.png',
 };
 
 // Flatten into one game list with ids; a game keeps its first "real" category (Top Chart is a chart, not a genre)
@@ -152,18 +152,28 @@ const COMPETITIONS = {
     title: { en: 'Sport Week Cup', my: 'အားကစား ရက်သတ္တပတ် ဖလား' },
     entry: { en: 'Free for subscribers, unlimited plays', my: 'စာရင်းသွင်းသူများ အခမဲ့၊ အကန့်အသတ်မရှိ ကစားနိုင်' },
     prize: { en: 'Top 3 share 10,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 10,000 ခွဲဝေ' },
-    entryFee: 0,   // Points to join; 0 = free. [TO CONFIRM: reward type] [TO CONFIRM: fee amount]
+    entryTickets: 0,   // Gemezz tickets to join; 0 = free. [TO CONFIRM: fee amount]
     myRank: 4,     // the logged-in player's position; null if they haven't played yet. Demo value, comes from the backend.
     gameIds: gamesByName(['Hoop Star HD', 'Urban Soccer', 'Tennis Open 2022', 'Basketball']).map(g => g.id),
     img: SHOTS['Hoop Star HD'][1], game: 'Hoop Star HD',
     startsAt: mmtMidnight(-4), endsAt: mmtMidnight(3),
+  }, {
+    id: 103, period: 'Daily',
+    title: { en: 'Puzzle Daily Challenge', my: 'ပဟေဠိ နေ့စဉ် စိန်ခေါ်ပွဲ' },
+    entry: { en: '1 ticket per entry', my: 'တစ်ကြိမ်ဝင်လျှင် လက်မှတ် 1 စောင်' },
+    prize: { en: 'Top 3 share 2,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 2,000 ခွဲဝေ' },
+    entryTickets: 1,   // demo of a ticket-paid tournament. [TO CONFIRM: fee amount]
+    myRank: 12,
+    gameIds: gamesByName(['Tetris', 'Color Maze', 'blockit']).map(g => g.id),
+    img: gamesByName(['Tetris'])[0].icon, game: 'Tetris',
+    startsAt: mmtMidnight(0), endsAt: mmtMidnight(1),
   }],
   soon: [{
     id: 102, period: 'Daily',
     title: { en: 'Racing Rush', my: 'ပြိုင်ကား အပြေးပြိုင်ပွဲ' },
     entry: { en: 'Free for subscribers', my: 'စာရင်းသွင်းသူများ အခမဲ့' },
     prize: { en: 'Top 3 share 3,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 3,000 ခွဲဝေ' },
-    entryFee: 0,   // [TO CONFIRM: reward type] [TO CONFIRM: fee amount]
+    entryTickets: 0,   // [TO CONFIRM: fee amount]
     myRank: null,
     gameIds: gamesByName(['Kart Racing Pro', 'Moto Fury']).map(g => g.id),
     img: gamesByName(['Kart Racing Pro'])[0].icon, game: 'Kart Racing Pro',

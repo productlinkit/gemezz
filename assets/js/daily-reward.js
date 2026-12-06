@@ -23,7 +23,7 @@ const DailyReward = (() => {
       const state = d.day < today || (isToday && st.claimedToday) ? 'claimed' : isToday ? 'today' : 'upcoming';
       return `<li class="dr-day ${state}${d.milestone ? ' milestone' : ''}" aria-label="${t('dr.day', { n: d.day })}, ${t('common.pts', { n: d.points })}${state === 'claimed' ? ', ' + t('dr.claimed') : ''}">
         <span class="d">${isToday ? t('dr.today') : t('dr.day', { n: d.day })}</span>
-        <span class="tok">${state === 'claimed' ? ICON('check') : d.badge ? ICON('medal') : d.frame ? ICON('frame') : COIN()}</span>
+        <span class="tok">${state === 'claimed' ? ICON('check') : d.badge ? ICON('medal') : d.frame ? ICON('frame') : PT()}</span>
         <span class="p">+${d.points}</span></li>`;
     }).join('')}</ol>`;
   }
@@ -31,7 +31,9 @@ const DailyReward = (() => {
   function Track() {
     const n = st.cycleLength, streak = st.currentStreak;
     const next = milestoneDays().find(d => d > streak);
-    const caption = next ? (next - streak === 1 ? t('dr.toMilestone1', { day: next }) : t('dr.toMilestone', { n: next - streak, day: next })) : '';
+    // Before today's claim the caption says so; the countdown to the next milestone only shows after it
+    const caption = !st.claimedToday && st.canClaim ? t('dr.claimToday')
+      : next ? (next - streak === 1 ? t('dr.toMilestone1', { day: next }) : t('dr.toMilestone', { n: next - streak, day: next })) : '';
     return `<div class="dr-track" aria-hidden="true"><div class="bar"><i style="width:${(streak / n) * 100}%"></i></div>
       ${milestoneDays().map(d => `<span class="mk${d <= streak ? ' on' : ''}" style="left:${(d / n) * 100}%"><b>${d}</b></span>`).join('')}</div>
       ${caption ? `<p class="dr-caption">${caption}</p>` : ''}`;
@@ -80,7 +82,7 @@ const DailyReward = (() => {
     const box = $('#drPopupBox'); if (!box || !st) return;
     if (lastClaim) {
       const { badge, frame } = lastClaim.reward;
-      box.innerHTML = `<div class="dr-pop-hero win"><div class="big-coin">${COIN('xl')}</div>
+      box.innerHTML = `<div class="dr-pop-hero win"><div class="big-coin">${PT('xl')}</div>
         <h2>${t('dr.success', { n: lastClaim.reward.points })}</h2>
         <p>${t('dr.streak', { n: lastClaim.currentStreak })}</p>
         ${badge ? `<p class="badge-won">${ICON('medal')}${t('dr.badgeEarned', { badge: t('badge.' + badge) })}</p>` : ''}
@@ -90,7 +92,7 @@ const DailyReward = (() => {
     }
     const r = rewardFor(st.todayDay);
     box.innerHTML = `<div class="dr-pop-hero"><span class="day-pill">${t('dr.day', { n: st.todayDay })}</span>
-        <div class="big-coin">${r.badge ? ICON('medal', 'xl') : r.frame ? ICON('frame', 'xl') : COIN('xl')}</div>
+        <div class="big-coin">${r.badge ? ICON('medal', 'xl') : r.frame ? ICON('frame', 'xl') : PT('xl')}</div>
         <h2>${t('dr.title')}</h2><p class="reward-amt">+${t('common.pts', { n: r.points })}</p>
         ${Extra(r)}</div>
       ${Broken()}${Strip()}${Action('popup')}
@@ -113,8 +115,8 @@ const DailyReward = (() => {
         <button class="icon-btn" aria-label="${t('common.close')}" onclick="closeModal('drRules')">${ICON('close')}</button></div>
       <ul class="rules">${[t('dr.rule1'), t('dr.rule2', { list: ms.map(d => d.day).join(', ') }), resetRule(), recoveryRule(), t('dr.rule4'), t('dr.rule5', { n })].filter(Boolean)
         .map(r => `<li>${r}</li>`).join('')}</ul>
-      <table class="rules-table"><tbody>${ms.map(d => `<tr><th>${t('dr.day', { n: d.day })}</th><td>${COIN('sm')}+${d.points}</td><td>${d.badge ? ICON('medal') + t('badge.' + d.badge) : d.frame ? ICON('frame') + t('frame.' + d.frame) : ''}</td></tr>`).join('')}
-        <tr><th>${t('common.all')}</th><td>${COIN('sm')}+${DAILY_REWARD_CONFIG.basePoints}</td><td></td></tr></tbody></table>`;
+      <table class="rules-table"><tbody>${ms.map(d => `<tr><th>${t('dr.day', { n: d.day })}</th><td>${PT('sm')}+${d.points}</td><td>${d.badge ? ICON('medal') + t('badge.' + d.badge) : d.frame ? ICON('frame') + t('frame.' + d.frame) : ''}</td></tr>`).join('')}
+        <tr><th>${t('dr.otherDays')}</th><td colspan="2">${PT('sm')}${t('dr.otherDaysVal', { a: DAILY_REWARD_CONFIG.basePoints, s: DAILY_REWARD_CONFIG.dailyIncrease })}</td></tr></tbody></table>`;
     openModal('drRules');
   }
 
@@ -136,7 +138,7 @@ const DailyReward = (() => {
       Object.assign(st, { canClaim: false, claimedToday: true, todayDay: res.day, currentStreak: res.currentStreak,
         streakBroken: false, nextResetAt: res.nextResetAt, balance: res.balance });
       if (res.reward.badge && !st.badges.includes(res.reward.badge)) st.badges.push(res.reward.badge);
-      if (res.reward.frame) { USER.frame = res.reward.frame; document.querySelectorAll('.avatar-btn').forEach(a => a.classList.add('framed')); }
+      if (res.reward.frame) USER.frame = res.reward.frame;   // shown on Profile only (not equippable)
       USER.point = res.balance;
       claiming = false; renderCard(); renderPopup();
       coinBurst(btn); setPoints(res.balance);

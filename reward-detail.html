@@ -21,7 +21,7 @@
 const r = REWARDS.find(x => x.id === +qs('id')) || REWARDS[0];
 document.title = r.name + ' - Gemezz';
 Shell({ back: 'reward.html', title: r.name, nav: 'profile' });
-$('#rImg').src = r.img; $('#rName').textContent = r.name; $('#rPrice').innerHTML = COIN() + fmt(r.price);
+$('#rImg').src = r.img; $('#rName').textContent = r.name; $('#rPrice').innerHTML = PT() + fmt(r.price);
 $('#redeem').onclick = e => { if (requireLogin(e)) { /* TODO: POST redeem (existing flow, unchanged) */ } };
 </script>
 </body>

@@ -28,15 +28,14 @@
 <script>
 Shell({ nav: 'competition' });
 $('#findBtn').innerHTML = ICON('search');
-const coinBig = n => A(`assets/web_frontend/JPG_old/Koin-gemezz-animate-200x140-sekali-${n}-poin.jpg`);
 function render(period) {
   const items = WINNERS.filter(w => w.period === period);
   $('#list').innerHTML = items.length ? items.map(w => `
     <article class="card winner-card">
       <div class="winner-top"><img src="${w.img}" alt=""><div><h3>${esc(w.game)}</h3><p>${t('comp.date', { d: w.date })}</p><span class="tag">${t('period.' + w.period)}</span></div></div>
       <div class="podium">${w.podium.map(([name, pts, r]) => `
-        <div class="p"><img class="coinimg" src="${coinBig(pts)}" alt="" loading="lazy"><img class="flag" src="${IMG('winner-' + r + '.png')}" alt="${r}">
-          <div class="who"><img src="${IMG('img_people_0' + r + '.png')}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(name)}</b><small>${COIN('sm')}${pts}</small></div></div>
+        <div class="p"><div class="prize-pts">${PT('xl')}<b>${t('common.pts', { n: pts })}</b></div><img class="flag" src="${IMG('winner-' + r + '.png')}" alt="${r}">
+          <div class="who"><img src="${IMG('img_people_0' + r + '.png')}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(name)}</b></div></div>
         </div>`).join('')}</div>
     </article>`).join('')
   : `<div class="empty"><img src="https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png" alt="">${t('comp.winnerNotFound')}</div>`;

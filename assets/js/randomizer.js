@@ -90,5 +90,20 @@ const Randomizer = (() => {
     $('#rndSkip').textContent = n ? t('rnd.skipping', { n }) : '';
     openModal('rndSheet'); shuffle();
   }
-  return { open };
+  // The blue Random Game button (Home and Games): a slot-machine window with two real game icons around a dice.
+  // The side icons roll twice, then rest (WCAG 2.2.2: stops within 5 s).
+  function button(btn) {
+    const reel = btn.querySelector('.reel'), pool = GAMES.slice().sort(() => Math.random() - .5);
+    let n = 2, rolls = 0;
+    reel.innerHTML = `<img src="${pool[0].icon}" alt=""><span class="q">${ICON('dice')}</span><img src="${pool[1].icon}" alt="">`;
+    const roll = () => {
+      reel.querySelectorAll('img').forEach((img, k) => setTimeout(() => {
+        img.src = pool[n++ % pool.length].icon; img.classList.remove('roll'); void img.offsetWidth; img.classList.add('roll');
+      }, k * 180));
+      if (++rolls < 2) setTimeout(roll, 2000);
+    };
+    if (!reducedMotion()) setTimeout(roll, 1200);
+    btn.onclick = () => open();
+  }
+  return { open, button };
 })();

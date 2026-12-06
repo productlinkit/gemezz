@@ -11,10 +11,16 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/config/randomizer.config.js"></script>
+<script src="assets/js/randomizer.js"></script>
 </head>
 <body>
 <main class="wrap">
   <div class="search-bar"><a href="search.html" class="search-box fake"><span data-i18n="s.placeholder"></span><span id="sIc"></span></a></div>
+  <button class="random-btn" id="randomBtn">
+    <span class="rb-copy"><b data-i18n="home.random"></b><small data-i18n="home.randomSub"></small></span>
+    <span class="reel" aria-hidden="true"></span>
+  </button>
   <div class="cat-slider" id="catSlider" style="margin-top:8px"></div>
   <div class="game-grid" id="gameGrid"></div>
   <button class="load-more" id="more" data-i18n="common.loadMore"></button>
@@ -22,6 +28,7 @@
 <script>
 Shell({ nav: 'games' });
 $('#sIc').innerHTML = ICON('search');
+Randomizer.button($('#randomBtn'));
 let list = [], shown = 0; const STEP = 12;
 function more() {
   $('#gameGrid').insertAdjacentHTML('beforeend', list.slice(shown, shown + STEP).map(g => GameCard(g)).join(''));

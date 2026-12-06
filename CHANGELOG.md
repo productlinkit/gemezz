@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-06 (night): U9 priority revisions (points 1, 3, 4)
+
+From the MoM of 2 Dec 2026 and U9's "GeMeZZ Portal Requirements" (slides 5, 7, 8).
+- Daily reward goes up every day: Day N pays N points (`basePoints: 1`, `dailyIncrease: 1`), and Day 7 / 14 / 30 pay 10 / 20 / 50 with the Week Warrior badge, the gold profile frame and the Monthly Legend badge. Values are still [TO CONFIRM].
+- The gold coin icon is gone. Points and prices now use a gold ticket icon (`PT()` in `assets/js/app.js`): header balance, daily reward calendar, claim pop-up, rules table, leaderboard, winners podium (the old coin images are replaced too), rewards and profile.
+- Badges and the frame are only shown on Profile. The header avatar no longer wears the frame, and nothing can be equipped or chosen.
+- Copy: before claiming, the card says "Claim today's reward". The rules table says "Other days: +1 on Day 1, then +1 more each day". English singular forms are fixed ("1 day", "1 pt", "Skipping 1 game you just played") through a `.one` string in `t()`.
+- Random Game is also at the top of the Games page (`Randomizer.button()` in `assets/js/randomizer.js`, shared with Home).
+- Game names: "Squirrel Hop", "Chase Racing Car".
+- Tournaments: entry fees are in tickets (`entryTickets`). A new live "Puzzle Daily Challenge" costs 1 ticket. Home shows up to 3 tournament cards (live first, then upcoming) in a swipeable row, each with its own countdown.
+- Countdowns use Days : Hrs : Min : Sec on every page (shared `Countdown()` and `startCountdowns()`); the daily reward's inline timer leaves out Days while it is 0.
+- Dates use translated month names in Myanmar ("ဒီဇင်ဘာ 6"), since browsers have none.
+- Not built: tickets as a daily reward (waiting for Rizal), and taking a ticket when a player joins a paid tournament (backend).
+- Checked at 375 px in English and Myanmar: no horizontal scroll, no console errors on Home, Games, Competition and Profile, axe-core WCAG 2.1 AA clean, 25/25 U9 checks.
+
 ## 2026-12-06 (evening): Card spacing and WCAG 2.1 AA
 
 - Spacing: one gap between stacked cards (16 px, `--space-card`) and one above section titles (32 px, `--space-section`). The gap under the Random Game button allows for its raised edge, so every gap looks the same. Fixed the slideshow dots, which were picking up the intro screen's style.

@@ -50,7 +50,8 @@ const ICON_PATHS = {
 };
 const ICON = (name, cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
-const COIN = (cls = '') => `<span class="coin ${cls}" aria-hidden="true"></span>`;
+// Points icon: a gold ticket with a star (Gemezz Points/tickets; no coins)
+const PT = (cls = '') => `<svg class="pt ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="pt-body" d="M4 5h16a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V7a2 2 0 0 1 2-2z"/><path class="pt-star" d="M12 8L13.03 10.58L15.8 10.76L13.66 12.54L14.35 15.24L12 13.75L9.65 15.24L10.34 12.54L8.2 10.76L10.97 10.58Z"/></svg>`;
 
 /* ---------- Language switch: both languages visible, the current one highlighted ---------- */
 const LangSwitch = () => `<div class="lang-seg" role="group" aria-label="${t('pf.language')}">${[['en', 'EN'], ['my', 'မြန်မာ']]
@@ -59,8 +60,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) setLang(b.dataset.lang);
 });
 
-// Competition entry fee, paid in the existing Points. 0 = free. [TO CONFIRM: reward type]
-const EntryFee = c => `<span class="fee">${ICON('ticket')}${t('comp.fee')}: <b>${c.entryFee ? t('common.pts', { n: fmt(c.entryFee) }) : t('comp.free')}</b></span>`;
+// Competition entry fee in Gemezz tickets. 0 = free. [TO CONFIRM: fee amount]
+const EntryFee = c => `<span class="fee">${t('comp.fee')}: <b>${c.entryTickets ? ICON('ticket') + t('comp.tickets', { n: c.entryTickets }) : t('comp.free')}</b></span>`;
 
 // "My rank #4" on tournament cards; nothing for guests or players without a score yet
 const MyRank = c => USER.loggedIn && c.myRank ? `<span class="rank-pill">${ICON('podium')}${t('comp.myRank', { n: c.myRank })}</span>` : '';
@@ -76,8 +77,8 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
     <div class="head-right">
       ${LangSwitch()}
       ${USER.loggedIn
-        ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${COIN()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
-           <a href="${ROUTES.profile}" class="avatar-btn${USER.frame ? ' framed' : ''}" aria-label="${t('nav.profile')}"><span>${esc(initials)}</span></a>`
+        ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${PT()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
+           <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span>${esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>
   </div></header>`;
@@ -233,16 +234,16 @@ const TrendCard = (g, i) => `
   </article>`;
 
 // Auto-advancing slideshow on a scroll-snap row. Swipe works natively; touching it pauses auto-advance.
-// The slide nearest the centre gets .is-active; `dots` (optional) shows the position; `middle` starts on the centre slide.
+// `auto: false` makes it a swipe-only row with dots. The slide nearest the centre gets .is-active; `dots` (optional) shows the position; `middle` starts on the centre slide.
 // WCAG 2.2.2: a pause button (shown only on keyboard focus) stops auto-play and freezes animated GIFs when `freezeGifs`;
 // hovering, focusing or touching the slideshow also pauses it.
-function Slider(track, { dots = null, interval = 4000, middle = false, freezeGifs = false } = {}) {
+function Slider(track, { dots = null, interval = 4000, middle = false, freezeGifs = false, auto = true } = {}) {
   const items = [...track.children]; if (!items.length) return;
   if (dots) {
     dots.innerHTML = items.map(() => '<span></span>').join('');
     const wrap = document.createElement('div'); wrap.className = 'slide-ctl';
     dots.before(wrap); wrap.append(dots);
-    if (!reducedMotion()) wrap.insertAdjacentHTML('beforeend', `<button class="pause" aria-pressed="false" aria-label="${t('common.pauseSlides')}">${ICON('pause')}</button>`);
+    if (auto && !reducedMotion()) wrap.insertAdjacentHTML('beforeend', `<button class="pause" aria-pressed="false" aria-label="${t('common.pauseSlides')}">${ICON('pause')}</button>`);
   }
   const btn = dots && dots.parentNode.querySelector('.pause');
   let idx = 0, timer = null, resume = null, stopped = false, held = false;
@@ -268,7 +269,7 @@ function Slider(track, { dots = null, interval = 4000, middle = false, freezeGif
     items.forEach((it, i) => it.classList.toggle('is-active', i === best));
     if (dots) [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === best));
   };
-  const start = () => { clearInterval(timer); if (!reducedMotion() && !document.hidden && !stopped && !held) timer = setInterval(() => go(idx + 1), interval); };
+  const start = () => { clearInterval(timer); if (auto && !reducedMotion() && !document.hidden && !stopped && !held) timer = setInterval(() => go(idx + 1), interval); };
   const pause = () => { clearInterval(timer); clearTimeout(resume); resume = setTimeout(start, interval * 1.5); };
   if (btn) btn.onclick = () => {
     stopped = !stopped; btn.setAttribute('aria-pressed', stopped);
@@ -297,12 +298,12 @@ document.addEventListener('click', e => {
 const LeaderRow = (l, i) => `
   <li class="${i < 3 ? 'top' + (i + 1) : ''}"><span class="pos">${i + 1}</span><img class="av" src="${l.img}" alt="" loading="lazy" width="44" height="44">
   <div class="lb-name"><h3>${esc(l.name)}</h3><small>${t('lb.subscribed')}</small></div>
-  <span class="lb-point">${COIN('sm')}${fmt(l.point)}</span></li>`;
+  <span class="lb-point">${PT('sm')}${fmt(l.point)}</span></li>`;
 
 const RewardCard = r => `
   <article class="reward-item">
     <a href="${ROUTES.rewardDetail(r.id)}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"></a>
-    <div class="body"><div><h3>${esc(r.name)}</h3><div class="price">${COIN('sm')}${fmt(r.price)}</div></div>
+    <div class="body"><div><h3>${esc(r.name)}</h3><div class="price">${PT('sm')}${fmt(r.price)}</div></div>
     <a href="${ROUTES.rewardDetail(r.id)}" class="btn-gold xs">${t('rw.redeem')}</a></div>
   </article>`;
 
@@ -318,13 +319,38 @@ const CategoryPills = (active, onPick, { cats = CATEGORIES.map(c => c.name), id 
   return html;
 };
 
-/* ---------- Countdown ---------- */
+/* ---------- Dates and countdown ---------- */
 const pad2 = n => String(n).padStart(2, '0');
+// Date in Myanmar time with translated month names (browsers have no Burmese month names): "6 Dec" / "ဒီဇင်ဘာ 6", optional ", 00:00"
+const fmtDay = (ms, time = false) => {
+  const d = new Date(ms + MMT_MS), mon = t('month.' + (d.getUTCMonth() + 1)), day = d.getUTCDate();
+  return (LANG === 'my' ? `${mon} ${day}` : `${day} ${mon}`) + (time ? `, ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}` : '');
+};
 function splitTime(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
   return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
 }
-const hms = ms => { const x = splitTime(ms); return `${pad2(x.d * 24 + x.h)}:${pad2(x.m)}:${pad2(x.s)}`; };
+// Every countdown uses Days : Hrs : Min : Sec. Inline text drops Days while it is 0.
+const hms = ms => { const x = splitTime(ms); return (x.d ? [['d', x.d]] : []).concat([['h', x.h], ['m', x.m], ['s', x.s]]).map(([u, v]) => `${pad2(v)} ${t('units.' + u)}`).join(' '); };
+const Countdown = (until, label, cls = '') => `<div class="countdown ${cls}" role="timer" aria-label="${label}" data-until="${until}"><span class="lbl">${label}</span>
+  ${['d', 'h', 'm', 's'].map(u => `<div class="cd-box"><b data-cd="${u}">00</b><small>${t('units.' + u)}</small></div>`).join('')}</div>`;
+// One timer for every .countdown on the page; onEnd runs when one reaches zero (e.g. to re-render)
+let cdTimer = null;
+function startCountdowns(onEnd) {
+  clearInterval(cdTimer);
+  const tick = () => document.querySelectorAll('.countdown[data-until]').forEach(el => {
+    const left = +el.dataset.until - Date.now();
+    if (left <= 0 && onEnd && !el.dataset.ended) { el.dataset.ended = 1; onEnd(); return; }
+    const x = splitTime(left);
+    for (const u of ['d', 'h', 'm', 's']) {
+      const b = el.querySelector(`[data-cd="${u}"]`), v = pad2(x[u]);
+      if (b.textContent === v) continue;
+      const first = b.textContent === '00' && !b.dataset.set; b.dataset.set = 1; b.textContent = v;
+      if (u !== 's' && !first) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
+    }
+  });
+  tick(); cdTimer = setInterval(tick, 1000);
+}
 
 /* ---------- Points pill + coin burst ---------- */
 function setPoints(n) {

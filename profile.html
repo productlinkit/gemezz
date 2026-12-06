@@ -33,7 +33,7 @@ if (!USER.loggedIn) location.replace(ROUTES.login);
 Shell({ nav: 'profile' });
 $('#pfInit').textContent = USER.name.split(' ').map(w => w[0]).slice(0, 2).join('');
 $('#pfName').textContent = USER.name;
-$('#pfPoints').innerHTML = COIN() + fmt(USER.point);
+$('#pfPoints').innerHTML = PT() + fmt(USER.point);
 $('#pfWin').textContent = USER.win; $('#pfLose').textContent = USER.lose;
 DailyRewardAPI.status().then(s => {
   $('#pfStreak').textContent = t('pf.days', { n: s.currentStreak });

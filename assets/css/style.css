@@ -52,9 +52,11 @@ h1,h2,h3{font-family:var(--display);font-weight:700}
 html[lang="my"] h1,html[lang="my"] h2,html[lang="my"] h3{font-family:var(--font)}
 
 /* ---------- Coin token (Points) ---------- */
-.coin{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #ffe08a,inset 0 0 0 4px var(--gold-lo)}
-.coin.sm{width:14px;height:14px;box-shadow:inset 0 0 0 2px #ffe08a,inset 0 0 0 3px var(--gold-lo)}
-.coin.xl{width:72px;height:72px;box-shadow:inset 0 0 0 8px #ffe08a,inset 0 0 0 10px var(--gold-lo),0 6px 0 var(--gold-lo)}
+.pt{display:inline-block;flex:none;width:20px;height:20px}
+.pt .pt-body{fill:var(--gold);stroke:var(--gold-lo);stroke-width:1}
+.pt .pt-star{fill:var(--gold-lo)}
+.pt.sm{width:16px;height:16px}
+.pt.xl{width:88px;height:88px;filter:drop-shadow(0 5px 0 var(--gold-lo))}
 
 /* ---------- Buttons (the only things with a raised edge) ---------- */
 .btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius);
@@ -93,8 +95,8 @@ html[lang="my"] .btn-gold{font-family:var(--font)}
 .lang-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-radius:var(--radius)}
 .points-pill{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:var(--radius);background:var(--surface)}
 .points-pill b{font-family:var(--display);font-size:15px;font-variant-numeric:tabular-nums}
-.points-pill .coin{width:20px;height:20px}
-.points-pill.bump .coin{animation:bump .5s}
+.points-pill .pt{width:20px;height:20px}
+.points-pill.bump .pt{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.35)}}
 .avatar-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
 .avatar-btn span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
@@ -111,6 +113,10 @@ html[lang="my"] .sec-title{font-size:17px}
 @keyframes shimmer{to{background-position:-200% 0}}
 
 /* ---------- Home: competition hero (the one loud element) ---------- */
+.hero-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:var(--space-card) -16px 0;padding:0 16px;scroll-padding:0 16px}
+.hero-row::-webkit-scrollbar{display:none}
+.hero-row .hero{flex:0 0 88%;margin-top:0;scroll-snap-align:start}
+.hero-row .hero:only-child{flex-basis:100%}
 .hero{position:relative;margin-top:var(--space-card);border-radius:var(--radius-lg);overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;background:var(--surface)}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,23,51,.25) 0%,rgba(11,23,51,.8) 45%,var(--bg) 92%)}
@@ -129,8 +135,12 @@ html[lang="my"] .hero h2{font-size:20px;line-height:1.5}
 .hero .meta{margin:6px 0 14px;color:var(--ink-2);font-size:13px}
 .hero .meta p + p{margin-top:2px}
 .hero .meta b{color:var(--ink);font-weight:600}
-.countdown{display:flex;align-items:flex-end;gap:2px;margin-bottom:16px}
-.countdown .lbl{font-size:13px;color:var(--ink-2);margin-right:10px;align-self:center}
+.countdown{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;margin-bottom:16px}
+.countdown .lbl{flex-basis:100%;font-size:13px;color:var(--ink-2);margin-bottom:4px}
+.countdown.sm{margin:0 12px 12px}
+.countdown.sm .cd-box{min-width:44px}
+.countdown.sm .cd-box b{font-size:24px}
+.countdown.sm .cd-box + .cd-box::before{font-size:22px;left:-4px}
 .cd-box{position:relative;min-width:52px;text-align:center}
 .cd-box + .cd-box::before{content:":";position:absolute;left:-5px;top:0;font-family:var(--display);font-size:32px;line-height:1;color:var(--muted)}
 .cd-box b{display:block;font-family:var(--display);font-size:36px;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
@@ -174,7 +184,7 @@ html[lang="my"] .dr-head h2{font-size:17px}
 .dr-day.milestone:not(.today) .d{color:var(--ink-2)}
 .dr-day.today{background:var(--gold);color:var(--gold-ink);font-weight:700}
 .dr-day.today .p,.dr-day.today .tok .ic{color:var(--gold-ink)}
-.dr-day.today .coin{box-shadow:inset 0 0 0 3px #fff3c4,inset 0 0 0 4px var(--gold-lo)}
+.dr-day.today .pt .pt-body{fill:#ffd66b}
 .dr-track{position:relative;margin:22px 6px 0;height:24px}
 .dr-track .bar{position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:var(--surface-3);overflow:hidden}
 .dr-track .bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
@@ -216,7 +226,7 @@ html[lang="my"] .dr-head h2{font-size:17px}
 .rules-table{width:100%;border-collapse:collapse;font-size:14px}
 .rules-table th,.rules-table td{padding:10px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
 .rules-table td{white-space:nowrap}
-.rules-table td .coin,.rules-table td .ic{vertical-align:-3px;margin-right:6px}
+.rules-table td .pt,.rules-table td .ic{vertical-align:-3px;margin-right:6px}
 .rules-table td .ic{width:16px;height:16px;color:var(--blue)}
 
 /* ---------- Random game button ---------- */
@@ -284,7 +294,7 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 @keyframes tick{from{transform:translateY(-35%);opacity:.2}}
 .dr-day.today{animation:ring 1.6s ease-out 3}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,200,61,.55)}100%{box-shadow:0 0 0 9px rgba(255,200,61,0)}}
-.dr-day.today .coin{animation:float 1.6s ease-in-out 3}
+.dr-day.today .pt{animation:float 1.6s ease-in-out 3}
 @keyframes float{50%{transform:translateY(-4px)}}
 .reel{overflow:hidden}
 .reel img.roll{animation:roll .45s cubic-bezier(.2,1.3,.4,1)}
@@ -405,7 +415,9 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 .comp-card .btn-gold{margin:0 12px 14px;width:calc(100% - 24px)}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
 .podium .p{background:var(--bg-2);border-radius:var(--radius-sm);overflow:hidden;position:relative}
-.podium .p .coinimg{width:100%;aspect-ratio:200/140;object-fit:cover}
+.podium .p .prize-pts{aspect-ratio:200/140;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--surface-2)}
+.podium .p .prize-pts .pt{width:44px;height:44px;filter:none}
+.podium .p .prize-pts b{font-family:var(--display);font-size:13px;color:var(--gold)}
 .podium .p .flag{position:absolute;left:8px;top:0;width:24px}
 .podium .p .who{display:flex;align-items:center;gap:6px;padding:6px}
 .podium .p .who img{width:26px;height:26px;border-radius:50%;object-fit:cover}
@@ -454,6 +466,7 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 .dr-rule .ic{flex:none;width:14px;height:14px;margin-top:2px}
 .fee{display:inline-flex;align-items:center;gap:6px}
 .fee .ic{width:16px;height:16px;color:var(--gold)}
+.fee b{display:inline-flex;align-items:center;gap:4px}
 .meta .fee b,.fee b{color:var(--gold)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;color:#fff;background:var(--blue-lo)}
 .badge .ic{width:18px;height:18px}
@@ -546,9 +559,9 @@ html[lang="my"] .auth-collage p{font-family:var(--font);font-size:16px;line-heig
 
 /* ---------- Coin burst (claim only) ---------- */
 .burst-layer{position:fixed;inset:0;pointer-events:none;z-index:200}
-.burst-coin,.burst-spark{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--gold);
+.burst-coin,.burst-spark{position:absolute;width:16px;height:11px;margin:-6px 0 0 -8px;border-radius:3px;background:var(--gold);
   box-shadow:inset 0 0 0 3px #ffe08a,inset 0 0 0 4px var(--gold-lo);animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
-.burst-spark{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;box-shadow:none}
+.burst-spark{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:none}
 @keyframes burst{
   0%{transform:translate(0,0) scale(.4);opacity:1}
   45%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:1}

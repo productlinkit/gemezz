@@ -21,7 +21,6 @@
 <script>
 Shell({ nav: 'competition' });
 const EMPTY = 'https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png';
-const fmtDate = ms => new Date(ms).toLocaleString(LANG === 'my' ? 'my-MM' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Yangon' });
 let tab = 'current', timer = null;
 function render(tb) {
   tab = tb;
@@ -29,14 +28,13 @@ function render(tb) {
   $('#list').innerHTML = items.length
     ? items.map(c => `<article class="card comp-card"><div class="winner-top"><img src="${c.img}" alt=""><div>
         ${tb === 'current' ? `<span class="tag live">${t('home.live')}</span> ` : ''}<span class="tag">${t('period.' + c.period)}</span> ${MyRank(c)}
-        <h3>${esc(tl(c.title))}</h3><p>${t('common.range', { a: fmtDate(c.startsAt), b: fmtDate(c.endsAt) })}</p><p>${EntryFee(c)}</p>
-        <p>${tb === 'finish' ? '' : `${tb === 'current' ? t('home.endsIn') : t('home.startsIn')} <b data-until="${tb === 'current' ? c.endsAt : c.startsAt}"></b>`}</p></div></div>
+        <h3>${esc(tl(c.title))}</h3><p>${t('common.range', { a: fmtDay(c.startsAt, true), b: fmtDay(c.endsAt, true) })}</p><p>${EntryFee(c)}</p>
+        </div></div>
+        ${tb === 'finish' ? '' : Countdown(tb === 'current' ? c.endsAt : c.startsAt, tb === 'current' ? t('home.endsIn') : t('home.startsIn'), 'sm')}
         ${tb === 'current' ? `<button class="btn-gold" data-play="${c.gameIds[0]}">${ICON('play')}${t('home.playNow')}</button>` : ''}</article>`).join('')
     : `<div class="empty"><img src="${EMPTY}" alt="">${t('comp.notFound')}</div>`;
-  tick();
+  startCountdowns();
 }
-function tick() { document.querySelectorAll('[data-until]').forEach(el => { el.textContent = hms(+el.dataset.until - Date.now()); }); }
-setInterval(tick, 1000);
 bindTabs($('#tabs'), render);
 render('current');
 </script>

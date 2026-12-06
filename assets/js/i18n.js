@@ -1,6 +1,6 @@
 /* =========================================================
    GEMEZZ: i18n
-   t('key', { n: 3 })            → translated string with {placeholders}
+   t('key', { n: 3 })            → translated string with {placeholders}; 'key.one' is used when n is 1
    <span data-i18n="key">        → textContent set by applyI18n()
    <input data-i18n-ph="key">    → placeholder set by applyI18n()
    tl({ en, my })                → pick a backend-localised value
@@ -10,10 +10,11 @@ const I18N = {
   en: {
     'lang.name': 'English', 'lang.switch': 'မြန်မာ',
     'nav.home': 'Home', 'nav.competition': 'Competition', 'nav.games': 'Games', 'nav.leaderboard': 'Leaderboard', 'nav.profile': 'Profile',
-    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.pauseSlides': 'Pause slideshow', 'common.playSlides': 'Play slideshow', 'common.pts': '{n} pts',
+    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.pauseSlides': 'Pause slideshow', 'common.playSlides': 'Play slideshow', 'common.pts': '{n} pts', 'common.pts.one': '{n} pt',
     'common.close': 'Close', 'common.retry': 'Retry', 'common.back': 'Back', 'common.search': 'Search', 'common.loadMore': 'Load more',
     'common.notifications': 'Notifications', 'common.all': 'All', 'common.range': '{a} to {b}',
     'units.d': 'Days', 'units.h': 'Hrs', 'units.m': 'Min', 'units.s': 'Sec',
+    'month.1': 'Jan', 'month.2': 'Feb', 'month.3': 'Mar', 'month.4': 'Apr', 'month.5': 'May', 'month.6': 'Jun', 'month.7': 'Jul', 'month.8': 'Aug', 'month.9': 'Sep', 'month.10': 'Oct', 'month.11': 'Nov', 'month.12': 'Dec',
     'tag.new': 'New', 'tag.hot': 'Hot', 'tag.event': 'Event',
     'cat.Top Chart': 'Top Chart', 'cat.Puzzle': 'Puzzle', 'cat.PVP': 'PVP', 'cat.Arcade': 'Arcade', 'cat.Racing': 'Racing',
     'cat.Sport': 'Sport', 'cat.Card': 'Card', 'cat.Shooting': 'Shooting', 'cat.Strategy': 'Strategy', 'cat.Platformer': 'Platformer',
@@ -24,24 +25,25 @@ const I18N = {
     'home.random': 'Random Game', 'home.randomSub': "Tap and we'll pick a game for you.", 'home.compGames': '{n} games in this competition',
 
     'dr.title': 'Daily Reward', 'dr.subtitle': 'Log in every day to grow your streak',
-    'dr.day': 'Day {n}', 'dr.today': 'Today', 'dr.claim': 'Claim', 'dr.claimN': 'Claim {n} points', 'dr.claimed': 'Claimed',
-    'dr.claiming': 'Claiming…', 'dr.success': '+{n} points added!', 'dr.badgeEarned': 'Badge unlocked: {badge}',
+    'dr.day': 'Day {n}', 'dr.today': 'Today', 'dr.claim': 'Claim', 'dr.claimN': 'Claim {n} points', 'dr.claimN.one': 'Claim {n} point', 'dr.claimToday': "Claim today's reward", 'dr.claimed': 'Claimed',
+    'dr.claiming': 'Claiming…', 'dr.success': '+{n} points added!', 'dr.success.one': '+{n} point added!', 'dr.badgeEarned': 'Badge unlocked: {badge}',
     'dr.streak': '{n}-day streak', 'dr.comeBack': 'Next reward in {time}', 'dr.claimedToday': "You've claimed today's reward",
     'dr.broken': 'You missed a day, so your streak restarted at Day 1.',
     'dr.error': "Couldn't claim right now. Check your connection and try again.",
     'dr.loginToClaim': 'Log in to claim', 'dr.loginHint': 'Log in to collect daily points and build your streak.',
     'dr.rules': 'Rules', 'dr.rulesTitle': 'Daily Reward rules', 'dr.later': 'Later', 'dr.great': 'Done',
     'dr.rule1': 'You can claim once per day. Rewards are added to your Points.',
-    'dr.rule2': 'Claim on consecutive days to reach bigger milestone rewards on Day {list}.',
+    'dr.rule2': 'Your reward goes up every day you claim in a row. Day {list} pay extra.',
+    'dr.otherDays': 'Other days', 'dr.otherDaysVal': '+{a} on Day 1, then +{s} more each day',
     'dr.rule3': 'Miss one day and your streak resets to Day 1.',
     'dr.rule4': 'A new day starts at 00:00 Myanmar time (UTC+6:30).',
     'dr.rule5': 'After Day {n} the cycle starts again at Day 1.',
     'dr.toMilestone': '{n} more days to the Day {day} reward', 'dr.toMilestone1': '1 more day to the Day {day} reward',
     'badge.week_warrior': 'Week Warrior', 'badge.monthly_legend': 'Monthly Legend', 'frame.gold_frame': 'Gold profile frame',
     'dr.frameEarned': 'Profile frame unlocked: {frame}', 'dr.rule3grace': 'You can miss up to {n} days in a row. Miss more and your streak resets to Day 1.',
-    'dr.noRecovery': "A broken streak can't be restored.", 'comp.fee': 'Entry fee', 'comp.free': 'Free', 'comp.myRank': 'My rank #{n}', 'rw.banner.win': 'Special competition. Win the prize: {name}', 'rw.banner.exchange': 'Exchange your Gemezz points for {name}',
+    'dr.noRecovery': "A broken streak can't be restored.", 'comp.fee': 'Entry fee', 'comp.free': 'Free', 'comp.tickets': '{n} tickets', 'comp.tickets.one': '{n} ticket', 'comp.myRank': 'My rank #{n}', 'rw.banner.win': 'Special competition. Win the prize: {name}', 'rw.banner.exchange': 'Exchange your Gemezz points for {name}',
 
-    'rnd.title': 'Random Game', 'rnd.shuffling': 'Shuffling…', 'rnd.again': 'Shuffle again', 'rnd.empty': 'No games in this genre yet.', 'rnd.genre': 'Genre', 'rnd.allGenres': 'All genres', 'rnd.skipping': 'Skipping {n} games you just played', 
+    'rnd.title': 'Random Game', 'rnd.shuffling': 'Shuffling…', 'rnd.again': 'Shuffle again', 'rnd.empty': 'No games in this genre yet.', 'rnd.genre': 'Genre', 'rnd.allGenres': 'All genres', 'rnd.skipping': 'Skipping {n} games you just played', 'rnd.skipping.one': 'Skipping {n} game you just played', 
     'rnd.why.new': 'New game', 'rnd.why.hot': 'Trending', 'rnd.why.event': 'In live competition',
 
     'comp.competition': 'Competition', 'comp.winner': 'Winner', 'comp.current': 'Current', 'comp.soon': 'Coming soon', 'comp.finish': 'Finished',
@@ -49,7 +51,7 @@ const I18N = {
     'comp.startDate': 'Start date', 'comp.endDate': 'End date',
     'period.Daily': 'Daily', 'period.Weekly': 'Weekly', 'period.Monthly': 'Monthly',
 
-    'lb.title': 'Top players', 'lb.game': 'Leaderboard', 'lb.subscribed': 'Subscribed', 'lb.notAvailable': 'Players not available', 'lb.point': '{n} pts',
+    'lb.title': 'Top players', 'lb.game': 'Leaderboard', 'lb.subscribed': 'Subscribed', 'lb.notAvailable': 'Players not available', 'lb.point': '{n} pts', 'lb.point.one': '{n} pt',
     'gd.more': 'More games', 'gd.launching': 'Starting {name}…',
     'rw.title': 'Rewards', 'rw.balance': 'Balance', 'rw.gadget': 'Gadget', 'rw.special': 'Special prize', 'rw.redeem': 'Redeem',
     's.placeholder': 'Search games', 's.hint': 'Type a game name', 's.found': '{n} games found', 's.none': 'No games found',
@@ -68,7 +70,7 @@ const I18N = {
     'auth.forgotTitle': 'Forgot your password?', 'auth.forgotText': "Enter the phone number you used and we'll send you instructions to reset your password.",
     'auth.phoneOnly': 'Phone number', 'auth.send': 'Send', 'auth.backToSignIn': 'Back to sign in',
 
-    'pf.guest': 'Guest', 'pf.streak': 'Current streak', 'pf.days': '{n} days', 'pf.badges': 'Badges', 'pf.noBadges': 'Keep your daily streak going to earn badges.',
+    'pf.guest': 'Guest', 'pf.streak': 'Current streak', 'pf.days': '{n} days', 'pf.days.one': '{n} day', 'pf.badges': 'Badges', 'pf.noBadges': 'Keep your daily streak going to earn badges.',
     'pf.win': 'Win', 'pf.lose': 'Lose', 'pf.rewards': 'Rewards', 'pf.results': 'Competition results', 'pf.howTo': 'How to play',
     'pf.language': 'Language', 'pf.logout': 'Log out',
   },
@@ -80,6 +82,7 @@ const I18N = {
     'common.close': 'ပိတ်မည်', 'common.retry': 'ထပ်ကြိုးစားမည်', 'common.back': 'နောက်သို့', 'common.search': 'ရှာဖွေရန်', 'common.loadMore': 'ထပ်ပြရန်',
     'common.notifications': 'အသိပေးချက်များ', 'common.all': 'အားလုံး', 'common.range': '{a} မှ {b} အထိ',
     'units.d': 'ရက်', 'units.h': 'နာရီ', 'units.m': 'မိနစ်', 'units.s': 'စက္ကန့်',
+    'month.1': 'ဇန်နဝါရီ', 'month.2': 'ဖေဖော်ဝါရီ', 'month.3': 'မတ်', 'month.4': 'ဧပြီ', 'month.5': 'မေ', 'month.6': 'ဇွန်', 'month.7': 'ဇူလိုင်', 'month.8': 'ဩဂုတ်', 'month.9': 'စက်တင်ဘာ', 'month.10': 'အောက်တိုဘာ', 'month.11': 'နိုဝင်ဘာ', 'month.12': 'ဒီဇင်ဘာ',
     'tag.new': 'အသစ်', 'tag.hot': 'ဟော့', 'tag.event': 'ပြိုင်ပွဲ',
     'cat.Top Chart': 'ထိပ်တန်း', 'cat.Puzzle': 'ပဟေဠိ', 'cat.PVP': 'PVP', 'cat.Arcade': 'အာကိတ်', 'cat.Racing': 'ကားပြိုင်',
     'cat.Sport': 'အားကစား', 'cat.Card': 'ဖဲ', 'cat.Shooting': 'ပစ်ခတ်', 'cat.Strategy': 'ဗျူဟာ', 'cat.Platformer': 'ခုန်ပေါက်',
@@ -98,14 +101,15 @@ const I18N = {
     'dr.loginToClaim': 'ရယူရန် ဝင်ရောက်ပါ', 'dr.loginHint': 'နေ့စဉ်ပွိုင့်ရယူပြီး ဆက်တိုက်ရက်တိုးရန် ဝင်ရောက်ပါ။',
     'dr.rules': 'စည်းမျဉ်း', 'dr.rulesTitle': 'နေ့စဉ်ဆုလက်ဆောင် စည်းမျဉ်းများ', 'dr.later': 'နောက်မှ', 'dr.great': 'ပြီးပါပြီ',
     'dr.rule1': 'တစ်နေ့လျှင် တစ်ကြိမ်သာ ရယူနိုင်ပါသည်။ ဆုများကို သင့်ပွိုင့်ထဲသို့ ထည့်ပေးပါမည်။',
-    'dr.rule2': 'နေ့ {list} တွင် ပိုကြီးသော မှတ်တိုင်ဆုများ ရရန် ရက်ဆက်တိုက် ရယူပါ။',
+    'dr.rule2': 'ရက်ဆက်တိုက် ရယူလေ ဆုတိုးလေ ဖြစ်ပါသည်။ နေ့ {list} တွင် ဆုပိုရပါမည်။',
+    'dr.otherDays': 'အခြားနေ့များ', 'dr.otherDaysVal': 'နေ့ 1 တွင် +{a}၊ ထို့နောက် နေ့တိုင်း +{s} တိုး', 'dr.claimToday': 'ယနေ့ဆုကို ရယူပါ',
     'dr.rule3': 'တစ်ရက်လွတ်သွားပါက ဆက်တိုက်ရက် နေ့ 1 သို့ ပြန်သွားပါမည်။',
     'dr.rule4': 'နေ့သစ်သည် မြန်မာစံတော်ချိန် (UTC+6:30) ည 12:00 နာရီတွင် စတင်ပါသည်။',
     'dr.rule5': 'နေ့ {n} ပြီးနောက် နေ့ 1 မှ ပြန်စပါမည်။',
     'dr.toMilestone': 'နေ့ {day} ဆုအတွက် {n} ရက် လိုပါသေးသည်', 'dr.toMilestone1': 'နေ့ {day} ဆုအတွက် 1 ရက်သာ လိုပါတော့သည်',
     'badge.week_warrior': 'တစ်ပတ်တာ သူရဲကောင်း', 'badge.monthly_legend': 'လစဉ် ဒဏ္ဍာရီ', 'frame.gold_frame': 'ရွှေရောင် ပရိုဖိုင်ဘောင်',
     'dr.frameEarned': 'ပရိုဖိုင်ဘောင် ရရှိပြီး: {frame}', 'dr.rule3grace': 'ဆက်တိုက် {n} ရက်အထိ လွတ်နိုင်ပါသည်။ ထို့ထက်ပိုလွတ်ပါက နေ့ 1 သို့ ပြန်သွားပါမည်။',
-    'dr.noRecovery': 'ပြတ်သွားသော ဆက်တိုက်ရက်ကို ပြန်ယူ၍ မရပါ။', 'comp.fee': 'ဝင်ကြေး', 'comp.free': 'အခမဲ့', 'comp.myRank': 'ကျွန်ုပ်၏အဆင့် #{n}', 'rw.banner.win': 'အထူးပြိုင်ပွဲ။ ဆုရယူပါ: {name}', 'rw.banner.exchange': 'Gemezz ပွိုင့်ဖြင့် {name} လဲလှယ်ပါ',
+    'dr.noRecovery': 'ပြတ်သွားသော ဆက်တိုက်ရက်ကို ပြန်ယူ၍ မရပါ။', 'comp.fee': 'ဝင်ကြေး', 'comp.free': 'အခမဲ့', 'comp.tickets': 'လက်မှတ် {n} စောင်', 'comp.myRank': 'ကျွန်ုပ်၏အဆင့် #{n}', 'rw.banner.win': 'အထူးပြိုင်ပွဲ။ ဆုရယူပါ: {name}', 'rw.banner.exchange': 'Gemezz ပွိုင့်ဖြင့် {name} လဲလှယ်ပါ',
 
     'rnd.title': 'ကျပန်းဂိမ်း', 'rnd.shuffling': 'ရွေးနေသည်…', 'rnd.again': 'ထပ်ရွေးမည်', 'rnd.empty': 'ဤအမျိုးအစားတွင် ဂိမ်းမရှိသေးပါ။', 'rnd.genre': 'အမျိုးအစား', 'rnd.allGenres': 'အမျိုးအစားအားလုံး', 'rnd.skipping': 'မကြာမီက ကစားခဲ့သော ဂိမ်း {n} ခုကို ကျော်ထားသည်', 
     'rnd.why.new': 'ဂိမ်းအသစ်', 'rnd.why.hot': 'လူကြိုက်များ', 'rnd.why.event': 'တိုက်ရိုက်ပြိုင်ပွဲတွင် ပါဝင်',
@@ -146,7 +150,9 @@ if (!I18N[LANG]) LANG = I18N_DEFAULT;
 document.documentElement.lang = LANG;
 
 function t(key, vars) {
-  let s = (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
+  // English singular: a "<key>.one" string is used when n is 1 (Myanmar has no plural form, so it needs none)
+  const one = vars && +vars.n === 1 ? (I18N[LANG] || {})[key + '.one'] : undefined;
+  let s = one ?? (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   return s;
 }

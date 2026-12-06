@@ -38,45 +38,36 @@
 <script>
 Shell({ nav: 'home', float: true });
 
-/* 2. Competition hero: live → countdown to end; none live → countdown to the next one */
-const fmtDate = ms => new Date(ms).toLocaleDateString(LANG === 'my' ? 'my-MM' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Yangon' });
-let heroTimer = null;
-function renderHero() {
-  clearInterval(heroTimer);
-  const live = activeCompetition();
-  const c = live || COMPETITIONS.soon.find(x => x.startsAt > Date.now());
-  if (!c) {
-    $('#hero').innerHTML = `<div class="hero empty-hero"><h2>${t('home.noComp')}</h2><div class="meta"><p>${t('home.noCompSub')}</p></div>
-      <div class="hero-actions"><a href="${ROUTES.competition}" class="btn-outline">${t('home.schedule')}</a></div></div>`;
-    return;
-  }
-  const games = c.gameIds.map(gameById).filter(Boolean), target = live ? c.endsAt : c.startsAt;
-  $('#hero').innerHTML = `<div class="hero">
-    <img class="bg" src="${c.img}" alt="" fetchpriority="high">
+/* 2. Tournament cards: live ones (countdown to the end) then upcoming (countdown to the start), up to 3, swipeable */
+function HeroCard(c) {
+  const live = c.startsAt <= Date.now() && Date.now() < c.endsAt, games = c.gameIds.map(gameById).filter(Boolean);
+  return `<article class="hero">
+    <img class="bg" src="${c.img}" alt="">
     <div class="hero-top"><span class="pills">${live ? `<span class="live-pill">${t('home.live')}</span>` : ''}${MyRank(c)}</span><span class="period-pill">${t('period.' + c.period)}</span></div>
     <div class="hero-body">
       <h2>${esc(tl(c.title))}</h2>
-      <div class="meta"><p>${t('common.range', { a: fmtDate(c.startsAt), b: fmtDate(c.endsAt) })}</p>
+      <div class="meta"><p>${t('common.range', { a: fmtDay(c.startsAt), b: fmtDay(c.endsAt) })}</p>
         <p>${t('home.prize')}: <b>${esc(tl(c.prize))}</b></p><p>${EntryFee(c)}</p></div>
-      <div class="countdown" role="timer" aria-label="${live ? t('home.endsIn') : t('home.startsIn')}"><span class="lbl">${live ? t('home.endsIn') : t('home.startsIn')}</span>
-        ${['d', 'h', 'm', 's'].map(u => `<div class="cd-box"><b data-cd="${u}">00</b><small>${t('units.' + u)}</small></div>`).join('')}</div>
+      ${Countdown(live ? c.endsAt : c.startsAt, live ? t('home.endsIn') : t('home.startsIn'))}
       <div class="hero-actions">
         ${live ? `<button class="btn-gold" data-play="${games[0].id}">${ICON('play')}${t('home.playNow')}</button>` : ''}
         <a href="${ROUTES.competition}" class="btn-outline">${t('home.schedule')}</a>
       </div>
-    </div></div>`;
-  const tickHero = () => {
-    const left = target - Date.now();
-    if (left <= 0) return renderHero();
-    const x = splitTime(left);
-    for (const u of ['d', 'h', 'm', 's']) {
-      const el = $(`[data-cd="${u}"]`), v = pad2(x[u]);
-      if (el.textContent === v) continue;
-      el.textContent = v;
-      if (u !== 's') { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
-    }
-  };
-  tickHero(); heroTimer = setInterval(tickHero, 1000);
+    </div></article>`;
+}
+function renderHero() {
+  const now = Date.now();
+  const list = [...COMPETITIONS.current.filter(c => c.startsAt <= now && now < c.endsAt),
+                ...COMPETITIONS.soon.filter(c => c.startsAt > now)].slice(0, 3);
+  if (!list.length) {
+    $('#hero').innerHTML = `<div class="hero empty-hero"><h2>${t('home.noComp')}</h2><div class="meta"><p>${t('home.noCompSub')}</p></div>
+      <div class="hero-actions"><a href="${ROUTES.competition}" class="btn-outline">${t('home.schedule')}</a></div></div>`;
+    return;
+  }
+  $('#hero').innerHTML = `<div class="hero-row" id="heroRow">${list.map(HeroCard).join('')}</div>${list.length > 1 ? '<div class="dots" id="heroDots" aria-hidden="true"></div>' : ''}`;
+  $('#heroRow').firstElementChild.querySelector('.bg').setAttribute('fetchpriority', 'high');
+  if (list.length > 1) Slider($('#heroRow'), { dots: $('#heroDots'), auto: false });
+  startCountdowns(renderHero);
 }
 renderHero();
 
@@ -84,20 +75,7 @@ renderHero();
 DailyReward.mount($('#dailyReward'));
 
 /* 4. Random game */
-// Slot-machine window: two real game icons either side of the dice
-{ const pool = GAMES.slice().sort(() => Math.random() - .5); let n = 2;
-  $('#randomReel').innerHTML = `<img src="${pool[0].icon}" alt=""><span class="q">${ICON('dice')}</span><img src="${pool[1].icon}" alt="">`;
-  // idle "spin": the side icons roll to new games every few seconds
-  // rolls twice, then rests (WCAG 2.2.2: stops within 5 s)
-  let rolls = 0;
-  const roll = () => {
-    $('#randomReel').querySelectorAll('img').forEach((img, k) => setTimeout(() => {
-      img.src = pool[n++ % pool.length].icon; img.classList.remove('roll'); void img.offsetWidth; img.classList.add('roll');
-    }, k * 180));
-    if (++rolls < 2) setTimeout(roll, 2000);
-  };
-  if (!reducedMotion()) setTimeout(roll, 1200); }
-$('#randomBtn').onclick = () => Randomizer.open();
+Randomizer.button($('#randomBtn'));
 
 /* 5. Trending */
 $('#trendRow').innerHTML = GAMES.filter(g => g.isHot).slice(0, 8).map(TrendCard).join('');

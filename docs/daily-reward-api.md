@@ -19,20 +19,20 @@ To go live: implement the two endpoints below, then set `useMock: false` (and `a
 | Streak resets | The last claim is older than that. The next claim is Day 1. With `graceDays: 0` (default), missing one day resets. [TO CONFIRM: reset/recovery rules] |
 | Recovery | `recoveryEnabled: false`: a broken streak can't be restored. [TO CONFIRM: reset/recovery rules] |
 | Cycle | 30 days. After Day 30 the next consecutive claim is Day 1 again. |
-| Payout | `basePoints` (1) on ordinary days. Milestones pay more (table below). |
+| Payout | Goes up every day of the streak: an ordinary day pays `basePoints + (day - 1) * dailyIncrease` (1 and 1, so Day N pays N). Milestones pay a bigger amount (table below). |
 | Badges | Day 7 → `week_warrior`, Day 30 → `monthly_legend`. Granted once; re-earning in a later cycle has no extra effect. |
-| Profile frame | Day 14 → `gold_frame`, shown around the player's avatar. Granted once. [TO CONFIRM: frame design] |
+| Profile frame | Day 14 → `gold_frame`, shown on the player's Profile. Granted once. Players can't equip or choose badges or frames (profile customization is an ADDITIONAL feature). [TO CONFIRM: frame design] |
 
 Default reward table (the business team edits `assets/js/config/daily-reward.config.js`; the server must load the **same** values, for example from a shared JSON or admin setting):
 
 | Day | Points | Badge / frame |
 |---|---|---|
-| 1 | 2 | none |
-| 3 | 3 | none |
-| 7 | 5 | badge `week_warrior` |
-| 14 | 8 | frame `gold_frame` |
-| 30 | 15 | badge `monthly_legend` |
-| any other day | 1 | none |
+| 1 to 6 | 1, 2, 3, 4, 5, 6 | none |
+| 7 | 10 | badge `week_warrior` |
+| 8 to 13 | 8 to 13 | none |
+| 14 | 20 | frame `gold_frame` |
+| 15 to 29 | 15 to 29 | none |
+| 30 | 50 | badge `monthly_legend` |
 
 Points replace the coins in U9's brief, and the amounts are placeholders. [TO CONFIRM: reward type] [TO CONFIRM: milestone values]
 
@@ -74,8 +74,8 @@ Returns everything the home card and pop-up need. It is safe to call often.
   "previousStreak": null,
   "cycleLength": 30,
   "schedule": [
-    { "day": 1, "points": 2, "badge": null, "frame": null, "milestone": true },
-    { "day": 2, "points": 1, "badge": null, "frame": null, "milestone": false }
+    { "day": 1, "points": 1, "badge": null, "frame": null, "milestone": false },
+    { "day": 2, "points": 2, "badge": null, "frame": null, "milestone": false }
   ],
   "balance": 1250,
   "badges": ["week_warrior"],
@@ -115,8 +115,8 @@ Content-Type: application/json
   "claimId": "clm_8f3a1c",
   "date": "2026-12-05",
   "day": 4,
-  "reward": { "points": 1, "badge": null, "frame": null },
-  "balance": 1251,
+  "reward": { "points": 4, "badge": null, "frame": null },
+  "balance": 1254,
   "currentStreak": 4,
   "streakWasReset": false,
   "nextResetAt": "2026-12-05T17:30:00.000Z",
