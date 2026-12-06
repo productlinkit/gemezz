@@ -53,11 +53,11 @@ function renderHero() {
   const games = c.gameIds.map(gameById).filter(Boolean), target = live ? c.endsAt : c.startsAt;
   $('#hero').innerHTML = `<div class="hero">
     <img class="bg" src="${c.img}" alt="" fetchpriority="high">
-    <div class="hero-top">${live ? `<span class="live-pill">${t('home.live')}</span>` : '<span></span>'}<span class="period-pill">${t('period.' + c.period)}</span></div>
+    <div class="hero-top"><span class="pills">${live ? `<span class="live-pill">${t('home.live')}</span>` : ''}${MyRank(c)}</span><span class="period-pill">${t('period.' + c.period)}</span></div>
     <div class="hero-body">
       <h2>${esc(tl(c.title))}</h2>
       <div class="meta"><p>${t('common.range', { a: fmtDate(c.startsAt), b: fmtDate(c.endsAt) })}</p>
-        <p>${t('home.entry')}: <b>${esc(tl(c.entry))}</b></p><p>${t('home.prize')}: <b>${esc(tl(c.prize))}</b></p></div>
+        <p>${t('home.prize')}: <b>${esc(tl(c.prize))}</b></p><p>${EntryFee(c)}</p></div>
       <div class="countdown" role="timer" aria-label="${live ? t('home.endsIn') : t('home.startsIn')}"><span class="lbl">${live ? t('home.endsIn') : t('home.startsIn')}</span>
         ${['d', 'h', 'm', 's'].map(u => `<div class="cd-box"><b data-cd="${u}">00</b><small>${t('units.' + u)}</small></div>`).join('')}</div>
       <div class="hero-actions">
@@ -71,7 +71,9 @@ function renderHero() {
     const x = splitTime(left);
     for (const u of ['d', 'h', 'm', 's']) {
       const el = $(`[data-cd="${u}"]`), v = pad2(x[u]);
-      if (el.textContent !== v) { el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      if (el.textContent === v) continue;
+      el.textContent = v;
+      if (u !== 's') { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
     }
   };
   tickHero(); heroTimer = setInterval(tickHero, 1000);
@@ -86,20 +88,24 @@ DailyReward.mount($('#dailyReward'));
 { const pool = GAMES.slice().sort(() => Math.random() - .5); let n = 2;
   $('#randomReel').innerHTML = `<img src="${pool[0].icon}" alt=""><span class="q">${ICON('dice')}</span><img src="${pool[1].icon}" alt="">`;
   // idle "spin": the side icons roll to new games every few seconds
-  if (!reducedMotion()) setInterval(() => {
+  // rolls twice, then rests (WCAG 2.2.2: stops within 5 s)
+  let rolls = 0;
+  const roll = () => {
     $('#randomReel').querySelectorAll('img').forEach((img, k) => setTimeout(() => {
       img.src = pool[n++ % pool.length].icon; img.classList.remove('roll'); void img.offsetWidth; img.classList.add('roll');
     }, k * 180));
-  }, 2600); }
+    if (++rolls < 2) setTimeout(roll, 2000);
+  };
+  if (!reducedMotion()) setTimeout(roll, 1200); }
 $('#randomBtn').onclick = () => Randomizer.open();
 
 /* 5. Trending */
 $('#trendRow').innerHTML = GAMES.filter(g => g.isHot).slice(0, 8).map(TrendCard).join('');
 Slider($('#trendRow'), { dots: $('#trendDots'), interval: 3500, middle: true });
 
-/* 6. Rewards: the animated prize banners from the original home page */
-$('#rewardRow').innerHTML = HOME_REWARDS.map((src, i) =>
-  `<a href="reward.html" class="promo"><img src="${src}" alt="${t('rw.title')}" loading="${i ? 'lazy' : 'eager'}" width="320" height="150"></a>`).join('');
+/* 6. Rewards: prize banners, each opens its reward page */
+$('#rewardRow').innerHTML = HOME_REWARDS.map((r, i) =>
+  `<a href="${ROUTES.rewardDetail(r.rewardId)}" class="promo"><img src="${r.img}" alt="${t('rw.banner.' + r.kind, { name: r.name })}" loading="${i ? 'lazy' : 'eager'}" width="960" height="450"></a>`).join('');
 Slider($('#rewardRow'), { dots: $('#rewardDots'), interval: 4500 });
 
 /* 7. Game grid by category */

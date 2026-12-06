@@ -42,6 +42,11 @@ const ICON_PATHS = {
   flame: '<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 1.5-4s.5 2 2 2.5C10 8 12 3 12 3z"/>',
   medal: '<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 5M15.5 10 18 3h-4l-2 5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  resume: '<path d="M8 5v14l11-7z"/>',
+  filter: '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+  frame: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2 2.9-3 5-3s3.8 1 5 3"/>',
+  ticket: '<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v1h18v-1a2 2 0 0 1 0-4 2 2 0 0 1 0-4V7H3z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
 };
 const ICON = (name, cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
@@ -53,6 +58,12 @@ const LangSwitch = () => `<div class="lang-seg" role="group" aria-label="${t('pf
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) setLang(b.dataset.lang);
 });
+
+// Competition entry fee, paid in the existing Points. 0 = free. [TO CONFIRM: reward type]
+const EntryFee = c => `<span class="fee">${ICON('ticket')}${t('comp.fee')}: <b>${c.entryFee ? t('common.pts', { n: fmt(c.entryFee) }) : t('comp.free')}</b></span>`;
+
+// "My rank #4" on tournament cards; nothing for guests or players without a score yet
+const MyRank = c => USER.loggedIn && c.myRank ? `<span class="rank-pill">${ICON('podium')}${t('comp.myRank', { n: c.myRank })}</span>` : '';
 
 /* ---------- Shell ---------- */
 function Shell({ nav = null, back = null, title = '', bottomNav = true, float = false } = {}) {
@@ -66,11 +77,14 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
       ${LangSwitch()}
       ${USER.loggedIn
         ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${COIN()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
-           <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span>${esc(initials)}</span></a>`
+           <a href="${ROUTES.profile}" class="avatar-btn${USER.frame ? ' framed' : ''}" aria-label="${t('nav.profile')}"><span>${esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>
   </div></header>`;
   document.body.insertAdjacentHTML('afterbegin', top);
+  // the animated logo plays for 5 s, then the still version takes over (WCAG 2.2.2)
+  const logo = document.querySelector('.header .logo img');
+  if (logo) setTimeout(() => { logo.src = 'assets/images/logo-gemezz-header.png'; logo.width = 66; logo.height = 30; }, 5000);
 
   if (bottomNav) document.body.insertAdjacentHTML('beforeend', BottomNav(nav));
   else document.body.classList.add('no-nav');
@@ -101,9 +115,41 @@ function toast(msg, ms = 2600) {
 
 /* ---------- Modals ---------- */
 // Focus the dialog itself (not its first button) so screen readers land in it without a stray focus ring
-function openModal(id) { const m = document.getElementById(id); m.classList.add('show'); const box = m.querySelector('.modal-box'); box.tabIndex = -1; box.focus({ preventScroll: true }); }
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); });
+// Modals: focus moves into the box, Tab stays inside, closing returns focus to the opener
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m.classList.contains('show')) m._opener = document.activeElement;
+  m.classList.add('show');
+  const box = m.querySelector('.modal-box'); box.tabIndex = -1; box.focus({ preventScroll: true });
+}
+function closeModal(id) {
+  const m = document.getElementById(id); if (!m.classList.contains('show')) return;
+  m.classList.remove('show');
+  if (m._opener && document.contains(m._opener)) m._opener.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {
+  const open = [...document.querySelectorAll('.modal.show')].pop(); if (!open) return;
+  if (e.key === 'Escape') return closeModal(open.id);
+  if (e.key !== 'Tab') return;
+  const f = [...open.querySelectorAll('a[href],button:not(:disabled),select:not(:disabled),input:not(:disabled),[tabindex="0"]')].filter(el => el.offsetParent);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === open.querySelector('.modal-box'))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+// Tab rows (role=tablist): click or arrow keys select a tab
+function bindTabs(list, onPick) {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const select = tb => { tabs.forEach(x => { x.setAttribute('aria-selected', x === tb); x.tabIndex = x === tb ? 0 : -1; }); onPick(tb.dataset.t); };
+  tabs.forEach(x => { x.tabIndex = x.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+  list.addEventListener('click', e => { const tb = e.target.closest('[role="tab"]'); if (tb) select(tb); });
+  list.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null; if (n === null) return;
+    const tb = tabs[(n + tabs.length) % tabs.length]; tb.focus(); select(tb);
+  });
+}
 
 /* Intro (how to play), opened from Profile */
 function initIntro() {
@@ -170,7 +216,7 @@ const Ribbons = g => {
 // One card template for every game, everywhere
 const GameCard = (g, sub) => `
   <article class="game-card">
-    <a href="${ROUTES.game(g.id)}" class="thumb"><img src="${g.icon}" alt="" loading="lazy" width="258" height="161">${Ribbons(g)}</a>
+    <a href="${ROUTES.game(g.id)}" class="thumb" tabindex="-1" aria-hidden="true"><img src="${g.icon}" alt="" loading="lazy" width="258" height="161">${Ribbons(g)}</a>
     <div class="game-meta">
       <a href="${ROUTES.game(g.id)}" class="txt"><h3>${esc(g.name)}</h3><small>${t('cat.' + (sub || g.genre))}</small></a>
       <button class="play-fab" data-play="${g.id}" aria-label="${t('common.play')} ${esc(g.name)}">${ICON('play')}</button>
@@ -188,10 +234,29 @@ const TrendCard = (g, i) => `
 
 // Auto-advancing slideshow on a scroll-snap row. Swipe works natively; touching it pauses auto-advance.
 // The slide nearest the centre gets .is-active; `dots` (optional) shows the position; `middle` starts on the centre slide.
-function Slider(track, { dots = null, interval = 4000, middle = false } = {}) {
+// WCAG 2.2.2: a pause button (shown only on keyboard focus) stops auto-play and freezes animated GIFs when `freezeGifs`;
+// hovering, focusing or touching the slideshow also pauses it.
+function Slider(track, { dots = null, interval = 4000, middle = false, freezeGifs = false } = {}) {
   const items = [...track.children]; if (!items.length) return;
-  if (dots) dots.innerHTML = items.map(() => '<span></span>').join('');
-  let idx = 0, timer = null, resume = null;
+  if (dots) {
+    dots.innerHTML = items.map(() => '<span></span>').join('');
+    const wrap = document.createElement('div'); wrap.className = 'slide-ctl';
+    dots.before(wrap); wrap.append(dots);
+    if (!reducedMotion()) wrap.insertAdjacentHTML('beforeend', `<button class="pause" aria-pressed="false" aria-label="${t('common.pauseSlides')}">${ICON('pause')}</button>`);
+  }
+  const btn = dots && dots.parentNode.querySelector('.pause');
+  let idx = 0, timer = null, resume = null, stopped = false, held = false;
+  const freeze = on => {
+    if (!freezeGifs) return;
+    track.querySelectorAll('img').forEach(img => {
+      const c = img.nextElementSibling && img.nextElementSibling.tagName === 'CANVAS' ? img.nextElementSibling : null;
+      if (on && !c && img.complete && img.naturalWidth) {
+        const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        cv.getContext('2d').drawImage(img, 0, 0); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt);
+        img.after(cv); img.hidden = true;
+      } else if (!on && c) { c.remove(); img.hidden = false; }
+    });
+  };
   const go = i => {
     idx = (i + items.length) % items.length; const it = items[idx];
     track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' });
@@ -203,8 +268,17 @@ function Slider(track, { dots = null, interval = 4000, middle = false } = {}) {
     items.forEach((it, i) => it.classList.toggle('is-active', i === best));
     if (dots) [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === best));
   };
-  const start = () => { clearInterval(timer); if (!reducedMotion() && !document.hidden) timer = setInterval(() => go(idx + 1), interval); };
+  const start = () => { clearInterval(timer); if (!reducedMotion() && !document.hidden && !stopped && !held) timer = setInterval(() => go(idx + 1), interval); };
   const pause = () => { clearInterval(timer); clearTimeout(resume); resume = setTimeout(start, interval * 1.5); };
+  if (btn) btn.onclick = () => {
+    stopped = !stopped; btn.setAttribute('aria-pressed', stopped);
+    btn.setAttribute('aria-label', t(stopped ? 'common.playSlides' : 'common.pauseSlides'));
+    btn.innerHTML = ICON(stopped ? 'resume' : 'pause'); freeze(stopped);
+    stopped ? clearInterval(timer) : start();
+  };
+  const hold = on => { held = on; on ? clearInterval(timer) : start(); };
+  track.addEventListener('mouseenter', () => hold(true)); track.addEventListener('mouseleave', () => hold(false));
+  track.addEventListener('focusin', () => hold(true)); track.addEventListener('focusout', () => hold(false));
   let raf = 0;
   track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
   track.addEventListener('pointerdown', pause);

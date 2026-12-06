@@ -13,14 +13,14 @@
 <script src="assets/js/app.js"></script>
 </head>
 <body>
-<div class="rew-tabs"><div class="wrap" id="tabs">
-  <a data-t="all" class="active" data-i18n="common.all"></a><a data-t="balance" data-i18n="rw.balance"></a><a data-t="gadget" data-i18n="rw.gadget"></a><a data-t="special" data-i18n="rw.special"></a>
+<div class="rew-tabs"><div class="wrap" id="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="all" data-i18n="common.all"></button><button role="tab" aria-selected="false" data-t="balance" data-i18n="rw.balance"></button><button role="tab" aria-selected="false" data-t="gadget" data-i18n="rw.gadget"></button><button role="tab" aria-selected="false" data-t="special" data-i18n="rw.special"></button>
 </div></div>
 <main class="wrap"><div class="reward-grid" id="grid"></div></main>
 <script>
 Shell({ back: 'profile.html', title: t('rw.title'), nav: 'profile' });
 const render = tb => $('#grid').innerHTML = REWARDS.filter(r => tb === 'all' || r.tab === tb).map(RewardCard).join('');
-$('#tabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; $('#tabs').querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a)); render(a.dataset.t); };
+bindTabs($('#tabs'), render);
 render('all');
 </script>
 </body>

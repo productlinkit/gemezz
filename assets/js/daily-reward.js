@@ -23,7 +23,7 @@ const DailyReward = (() => {
       const state = d.day < today || (isToday && st.claimedToday) ? 'claimed' : isToday ? 'today' : 'upcoming';
       return `<li class="dr-day ${state}${d.milestone ? ' milestone' : ''}" aria-label="${t('dr.day', { n: d.day })}, ${t('common.pts', { n: d.points })}${state === 'claimed' ? ', ' + t('dr.claimed') : ''}">
         <span class="d">${isToday ? t('dr.today') : t('dr.day', { n: d.day })}</span>
-        <span class="tok">${state === 'claimed' ? ICON('check') : d.badge ? ICON('medal') : COIN()}</span>
+        <span class="tok">${state === 'claimed' ? ICON('check') : d.badge ? ICON('medal') : d.frame ? ICON('frame') : COIN()}</span>
         <span class="p">+${d.points}</span></li>`;
     }).join('')}</ol>`;
   }
@@ -46,6 +46,13 @@ const DailyReward = (() => {
         ${claiming ? t('dr.claiming') : claimError ? t('common.retry') : t('dr.claimN', { n: pts })}</button>`;
   }
 
+  // Reset and recovery rules, from config (shown on the card and in Rules)
+  const resetRule = () => DAILY_REWARD_CONFIG.graceDays ? t('dr.rule3grace', { n: DAILY_REWARD_CONFIG.graceDays }) : t('dr.rule3');
+  const recoveryRule = () => DAILY_REWARD_CONFIG.recoveryEnabled ? '' : t('dr.noRecovery');
+  const RuleLine = () => `<p class="dr-rule">${ICON('info')}<span>${resetRule()} ${recoveryRule()}</span></p>`;
+  const Extra = r => r.badge ? `<p class="badge-won">${ICON('medal')}${t('badge.' + r.badge)}</p>`
+    : r.frame ? `<p class="badge-won">${ICON('frame')}${t('frame.' + r.frame)}</p>` : '';
+
   const Broken = () => st.streakBroken && !st.claimedToday ? `<p class="dr-broken" role="status">${ICON('flame')}${t('dr.broken')}</p>` : '';
   const Head = () => `<div class="dr-head">
       <div><h2>${ICON('gift')}${t('dr.title')}</h2><p class="sub">${t('dr.subtitle')}</p></div>
@@ -65,26 +72,27 @@ const DailyReward = (() => {
       <button class="btn-outline lg" data-dr-reload>${ICON('refresh')}${t('common.retry')}</button>`; return; }
     cardEl.innerHTML = `${Head()}
       ${st.currentStreak ? `<span class="streak-chip">${ICON('flame')}${t('dr.streak', { n: st.currentStreak })}</span>` : ''}
-      ${Broken()}${Strip()}${Track()}${Action('card')}`;
+      ${Broken()}${Strip()}${Track()}${RuleLine()}${Action('card')}`;
   }
 
   /* ---------- pop-up ---------- */
   function renderPopup() {
     const box = $('#drPopupBox'); if (!box || !st) return;
     if (lastClaim) {
-      const badge = lastClaim.reward.badge;
+      const { badge, frame } = lastClaim.reward;
       box.innerHTML = `<div class="dr-pop-hero win"><div class="big-coin">${COIN('xl')}</div>
         <h2>${t('dr.success', { n: lastClaim.reward.points })}</h2>
         <p>${t('dr.streak', { n: lastClaim.currentStreak })}</p>
-        ${badge ? `<p class="badge-won">${ICON('medal')}${t('dr.badgeEarned', { badge: t('badge.' + badge) })}</p>` : ''}</div>
+        ${badge ? `<p class="badge-won">${ICON('medal')}${t('dr.badgeEarned', { badge: t('badge.' + badge) })}</p>` : ''}
+        ${frame ? `<p class="badge-won">${ICON('frame')}${t('dr.frameEarned', { frame: t('frame.' + frame) })}</p>` : ''}</div>
         ${Strip()}<button class="btn-gold lg" data-dr-close>${t('dr.great')}</button>`;
       return;
     }
     const r = rewardFor(st.todayDay);
     box.innerHTML = `<div class="dr-pop-hero"><span class="day-pill">${t('dr.day', { n: st.todayDay })}</span>
-        <div class="big-coin">${r.badge ? ICON('medal', 'xl') : COIN('xl')}</div>
+        <div class="big-coin">${r.badge ? ICON('medal', 'xl') : r.frame ? ICON('frame', 'xl') : COIN('xl')}</div>
         <h2>${t('dr.title')}</h2><p class="reward-amt">+${t('common.pts', { n: r.points })}</p>
-        ${r.badge ? `<p class="badge-won">${ICON('medal')}${t('badge.' + r.badge)}</p>` : ''}</div>
+        ${Extra(r)}</div>
       ${Broken()}${Strip()}${Action('popup')}
       <div class="dr-pop-foot"><button class="link-btn" data-dr-close>${t('dr.later')}</button><button class="link-btn" data-dr-rules>${ICON('info')}${t('dr.rules')}</button></div>`;
   }
@@ -103,9 +111,9 @@ const DailyReward = (() => {
     const ms = sched.filter(d => d.milestone);
     $('#drRulesBox').innerHTML = `<div class="sheet-head"><h2>${t('dr.rulesTitle')}</h2>
         <button class="icon-btn" aria-label="${t('common.close')}" onclick="closeModal('drRules')">${ICON('close')}</button></div>
-      <ul class="rules">${[t('dr.rule1'), t('dr.rule2', { list: ms.map(d => d.day).join(', ') }), t('dr.rule3'), t('dr.rule4'), t('dr.rule5', { n })]
+      <ul class="rules">${[t('dr.rule1'), t('dr.rule2', { list: ms.map(d => d.day).join(', ') }), resetRule(), recoveryRule(), t('dr.rule4'), t('dr.rule5', { n })].filter(Boolean)
         .map(r => `<li>${r}</li>`).join('')}</ul>
-      <table class="rules-table"><tbody>${ms.map(d => `<tr><th>${t('dr.day', { n: d.day })}</th><td>${COIN('sm')}+${d.points}</td><td>${d.badge ? ICON('medal') + t('badge.' + d.badge) : ''}</td></tr>`).join('')}
+      <table class="rules-table"><tbody>${ms.map(d => `<tr><th>${t('dr.day', { n: d.day })}</th><td>${COIN('sm')}+${d.points}</td><td>${d.badge ? ICON('medal') + t('badge.' + d.badge) : d.frame ? ICON('frame') + t('frame.' + d.frame) : ''}</td></tr>`).join('')}
         <tr><th>${t('common.all')}</th><td>${COIN('sm')}+${DAILY_REWARD_CONFIG.basePoints}</td><td></td></tr></tbody></table>`;
     openModal('drRules');
   }
@@ -128,6 +136,7 @@ const DailyReward = (() => {
       Object.assign(st, { canClaim: false, claimedToday: true, todayDay: res.day, currentStreak: res.currentStreak,
         streakBroken: false, nextResetAt: res.nextResetAt, balance: res.balance });
       if (res.reward.badge && !st.badges.includes(res.reward.badge)) st.badges.push(res.reward.badge);
+      if (res.reward.frame) { USER.frame = res.reward.frame; document.querySelectorAll('.avatar-btn').forEach(a => a.classList.add('framed')); }
       USER.point = res.balance;
       claiming = false; renderCard(); renderPopup();
       coinBurst(btn); setPoints(res.balance);

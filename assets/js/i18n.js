@@ -10,7 +10,7 @@ const I18N = {
   en: {
     'lang.name': 'English', 'lang.switch': 'မြန်မာ',
     'nav.home': 'Home', 'nav.competition': 'Competition', 'nav.games': 'Games', 'nav.leaderboard': 'Leaderboard', 'nav.profile': 'Profile',
-    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.pts': '{n} pts',
+    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.pauseSlides': 'Pause slideshow', 'common.playSlides': 'Play slideshow', 'common.pts': '{n} pts',
     'common.close': 'Close', 'common.retry': 'Retry', 'common.back': 'Back', 'common.search': 'Search', 'common.loadMore': 'Load more',
     'common.notifications': 'Notifications', 'common.all': 'All', 'common.range': '{a} to {b}',
     'units.d': 'Days', 'units.h': 'Hrs', 'units.m': 'Min', 'units.s': 'Sec',
@@ -37,9 +37,11 @@ const I18N = {
     'dr.rule4': 'A new day starts at 00:00 Myanmar time (UTC+6:30).',
     'dr.rule5': 'After Day {n} the cycle starts again at Day 1.',
     'dr.toMilestone': '{n} more days to the Day {day} reward', 'dr.toMilestone1': '1 more day to the Day {day} reward',
-    'badge.week_warrior': 'Week Warrior', 'badge.monthly_legend': 'Monthly Legend',
+    'badge.week_warrior': 'Week Warrior', 'badge.monthly_legend': 'Monthly Legend', 'frame.gold_frame': 'Gold profile frame',
+    'dr.frameEarned': 'Profile frame unlocked: {frame}', 'dr.rule3grace': 'You can miss up to {n} days in a row. Miss more and your streak resets to Day 1.',
+    'dr.noRecovery': "A broken streak can't be restored.", 'comp.fee': 'Entry fee', 'comp.free': 'Free', 'comp.myRank': 'My rank #{n}', 'rw.banner.win': 'Special competition. Win the prize: {name}', 'rw.banner.exchange': 'Exchange your Gemezz points for {name}',
 
-    'rnd.title': 'Random Game', 'rnd.shuffling': 'Shuffling…', 'rnd.again': 'Shuffle again', 'rnd.empty': 'No games available right now.', 
+    'rnd.title': 'Random Game', 'rnd.shuffling': 'Shuffling…', 'rnd.again': 'Shuffle again', 'rnd.empty': 'No games in this genre yet.', 'rnd.genre': 'Genre', 'rnd.allGenres': 'All genres', 'rnd.skipping': 'Skipping {n} games you just played', 
     'rnd.why.new': 'New game', 'rnd.why.hot': 'Trending', 'rnd.why.event': 'In live competition',
 
     'comp.competition': 'Competition', 'comp.winner': 'Winner', 'comp.current': 'Current', 'comp.soon': 'Coming soon', 'comp.finish': 'Finished',
@@ -74,7 +76,7 @@ const I18N = {
   my: {
     'lang.name': 'မြန်မာ', 'lang.switch': 'EN',
     'nav.home': 'ပင်မ', 'nav.competition': 'ပြိုင်ပွဲ', 'nav.games': 'ဂိမ်းများ', 'nav.leaderboard': 'အဆင့်ဇယား', 'nav.profile': 'ပရိုဖိုင်',
-    'common.play': 'ကစားမည်', 'common.seeMore': 'ထပ်ကြည့်ရန်', 'common.seeAll': 'အားလုံးကြည့်ရန်', 'common.points': 'ပွိုင့်', 'common.pts': '{n} ပွိုင့်',
+    'common.play': 'ကစားမည်', 'common.seeMore': 'ထပ်ကြည့်ရန်', 'common.seeAll': 'အားလုံးကြည့်ရန်', 'common.points': 'ပွိုင့်', 'common.pauseSlides': 'ဆလိုက်ရှိုး ခဏရပ်မည်', 'common.playSlides': 'ဆလိုက်ရှိုး ဆက်ပြမည်', 'common.pts': '{n} ပွိုင့်',
     'common.close': 'ပိတ်မည်', 'common.retry': 'ထပ်ကြိုးစားမည်', 'common.back': 'နောက်သို့', 'common.search': 'ရှာဖွေရန်', 'common.loadMore': 'ထပ်ပြရန်',
     'common.notifications': 'အသိပေးချက်များ', 'common.all': 'အားလုံး', 'common.range': '{a} မှ {b} အထိ',
     'units.d': 'ရက်', 'units.h': 'နာရီ', 'units.m': 'မိနစ်', 'units.s': 'စက္ကန့်',
@@ -101,9 +103,11 @@ const I18N = {
     'dr.rule4': 'နေ့သစ်သည် မြန်မာစံတော်ချိန် (UTC+6:30) ည 12:00 နာရီတွင် စတင်ပါသည်။',
     'dr.rule5': 'နေ့ {n} ပြီးနောက် နေ့ 1 မှ ပြန်စပါမည်။',
     'dr.toMilestone': 'နေ့ {day} ဆုအတွက် {n} ရက် လိုပါသေးသည်', 'dr.toMilestone1': 'နေ့ {day} ဆုအတွက် 1 ရက်သာ လိုပါတော့သည်',
-    'badge.week_warrior': 'တစ်ပတ်တာ သူရဲကောင်း', 'badge.monthly_legend': 'လစဉ် ဒဏ္ဍာရီ',
+    'badge.week_warrior': 'တစ်ပတ်တာ သူရဲကောင်း', 'badge.monthly_legend': 'လစဉ် ဒဏ္ဍာရီ', 'frame.gold_frame': 'ရွှေရောင် ပရိုဖိုင်ဘောင်',
+    'dr.frameEarned': 'ပရိုဖိုင်ဘောင် ရရှိပြီး: {frame}', 'dr.rule3grace': 'ဆက်တိုက် {n} ရက်အထိ လွတ်နိုင်ပါသည်။ ထို့ထက်ပိုလွတ်ပါက နေ့ 1 သို့ ပြန်သွားပါမည်။',
+    'dr.noRecovery': 'ပြတ်သွားသော ဆက်တိုက်ရက်ကို ပြန်ယူ၍ မရပါ။', 'comp.fee': 'ဝင်ကြေး', 'comp.free': 'အခမဲ့', 'comp.myRank': 'ကျွန်ုပ်၏အဆင့် #{n}', 'rw.banner.win': 'အထူးပြိုင်ပွဲ။ ဆုရယူပါ: {name}', 'rw.banner.exchange': 'Gemezz ပွိုင့်ဖြင့် {name} လဲလှယ်ပါ',
 
-    'rnd.title': 'ကျပန်းဂိမ်း', 'rnd.shuffling': 'ရွေးနေသည်…', 'rnd.again': 'ထပ်ရွေးမည်', 'rnd.empty': 'ယခု ကစားနိုင်သော ဂိမ်းမရှိပါ။', 
+    'rnd.title': 'ကျပန်းဂိမ်း', 'rnd.shuffling': 'ရွေးနေသည်…', 'rnd.again': 'ထပ်ရွေးမည်', 'rnd.empty': 'ဤအမျိုးအစားတွင် ဂိမ်းမရှိသေးပါ။', 'rnd.genre': 'အမျိုးအစား', 'rnd.allGenres': 'အမျိုးအစားအားလုံး', 'rnd.skipping': 'မကြာမီက ကစားခဲ့သော ဂိမ်း {n} ခုကို ကျော်ထားသည်', 
     'rnd.why.new': 'ဂိမ်းအသစ်', 'rnd.why.hot': 'လူကြိုက်များ', 'rnd.why.event': 'တိုက်ရိုက်ပြိုင်ပွဲတွင် ပါဝင်',
 
     'comp.competition': 'ပြိုင်ပွဲ', 'comp.winner': 'အနိုင်ရသူ', 'comp.current': 'လက်ရှိ', 'comp.soon': 'မကြာမီ', 'comp.finish': 'ပြီးဆုံး',

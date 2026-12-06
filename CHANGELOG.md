@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-06 (evening): Card spacing and WCAG 2.1 AA
+
+- Spacing: one gap between stacked cards (16 px, `--space-card`) and one above section titles (32 px, `--space-section`). The gap under the Random Game button allows for its raised edge, so every gap looks the same. Fixed the slideshow dots, which were picking up the intro screen's style.
+- Rewards slideshow: new prize banners (PlayStation 5, Samsung Galaxy A71, ROG Strix G15, Apple Watch Series 8, DJI Mavic 3, Nintendo Switch Gen 2, TWS Sony, Xiaomi Pad 5, Wuling Air ev, iPad Pro), stored in `assets/images/banners/` as 960×450 WebP (23 to 30 KB each, 260 KB total, lazy-loaded after the first). Each banner opens its own reward page, and the alt text gives the banner's wording in the current language.
+- Rewards page and reward detail: the new banners also replace the old images for Apple iPhone 14, iPad Pro, Wuling Air ev, Xiaomi Pad 5, Sony TWS, Nintendo Switch Gen 2, DJI Mavic, Apple Watch 8, ROG Strix G15, Samsung Galaxy A71 and Sony PS5 (`REWARD_BANNERS` in `assets/js/data.js`). The other rewards keep their original images.
+- Slideshows: the pause button is hidden on screen and only appears when reached with the keyboard (Tab). Touching, hovering or focusing a slideshow still pauses it.
+- Accessibility: all pages pass an axe-core WCAG 2.1 AA scan in English and Myanmar. Contrast fixes, slideshow pause buttons, motion that stops within 5 s, focus kept inside sheets, keyboard tab rows and visible form labels. Details and rules for new work are in `docs/accessibility.md`.
+
+## 2026-12-06 (later): U9 checklist complete
+
+Everything on U9's checklist is now in, and `docs/U9-checklist.md` maps each item to where it is and how to test it.
+- Daily reward: Day 14 unlocks a gold profile frame, shown around the avatar in the header and on Profile and listed with badges. The streak reset and recovery rules are config settings (`graceDays: 0`, `recoveryEnabled: false`), and the home card shows them in one line under the calendar as well as in Rules.
+- Random Game: the genre filter is back as one "All genres" select. The sheet says how many recently played games it is skipping, and the New / Trending labels are colour-coded.
+- Competitions: every competition has an entry fee in Points (`entryFee`, 0 = Free), shown on the home hero and the Competition page.
+- Tournament cards show "My rank #N" (gold pill) on the home hero and the Competition page, as in the slide 8 picture. Hidden for guests and players without a score. `myRank` comes from the backend; the demo value is 4.
+- [TO CONFIRM] markers in the code: reward type, milestone values, frame design, reset/recovery rules, fee amount. The list with questions for U9 is in `docs/U9-checklist.md`.
+- API contract: `frames`, `graceDays`, `recoveryEnabled` in status, `reward.frame` in the claim, and a `user_frames` table.
+
 ## 2026-12-06: Lobby motion, slideshows, rewards back on home
 
 - Language switch: the header (and sign-in pages) now show both options, EN and မြန်မာ, with the current one highlighted. Before, the button showed the other language's name, and on phones only a globe icon, so it read the wrong way round. Profile now shows the current language. After switching, the page returns to the same scroll position.

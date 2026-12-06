@@ -15,22 +15,26 @@ To go live: implement the two endpoints below, then set `useMock: false` (and `a
 | Reward unit | Existing Points balance. No new currency. |
 | Claims per user per day | Exactly 1 |
 | Day boundary | 00:00 Myanmar time (UTC+06:30, `Asia/Yangon`). Use the server clock, never the client's. |
-| Streak continues | The last claim was on the previous Myanmar date |
-| Streak resets | The last claim was 2 or more Myanmar dates ago. The next claim is Day 1. |
+| Streak continues | The last claim was on the previous Myanmar date, or up to `graceDays` dates before that |
+| Streak resets | The last claim is older than that. The next claim is Day 1. With `graceDays: 0` (default), missing one day resets. [TO CONFIRM: reset/recovery rules] |
+| Recovery | `recoveryEnabled: false`: a broken streak can't be restored. [TO CONFIRM: reset/recovery rules] |
 | Cycle | 30 days. After Day 30 the next consecutive claim is Day 1 again. |
 | Payout | `basePoints` (1) on ordinary days. Milestones pay more (table below). |
 | Badges | Day 7 → `week_warrior`, Day 30 → `monthly_legend`. Granted once; re-earning in a later cycle has no extra effect. |
+| Profile frame | Day 14 → `gold_frame`, shown around the player's avatar. Granted once. [TO CONFIRM: frame design] |
 
 Default reward table (the business team edits `assets/js/config/daily-reward.config.js`; the server must load the **same** values, for example from a shared JSON or admin setting):
 
-| Day | Points | Badge |
+| Day | Points | Badge / frame |
 |---|---|---|
 | 1 | 2 | none |
 | 3 | 3 | none |
-| 7 | 5 | `week_warrior` |
-| 14 | 8 | none |
-| 30 | 15 | `monthly_legend` |
+| 7 | 5 | badge `week_warrior` |
+| 14 | 8 | frame `gold_frame` |
+| 30 | 15 | badge `monthly_legend` |
 | any other day | 1 | none |
+
+Points replace the coins in U9's brief, and the amounts are placeholders. [TO CONFIRM: reward type] [TO CONFIRM: milestone values]
 
 ### Streak algorithm (reference)
 
@@ -40,7 +44,7 @@ yesterday  = today - 1 day
 row        = daily_reward_state[user]           # last_claim_date, streak_day
 
 if row.last_claim_date == today:       already claimed
-elif row.last_claim_date == yesterday: day = (row.streak_day % cycle_length) + 1
+elif row.last_claim_date >= today - (1 + grace_days): day = (row.streak_day % cycle_length) + 1
 else:                                  day = 1   (streak_broken = row.streak_day > 0)
 ```
 
@@ -70,11 +74,14 @@ Returns everything the home card and pop-up need. It is safe to call often.
   "previousStreak": null,
   "cycleLength": 30,
   "schedule": [
-    { "day": 1, "points": 2, "badge": null, "milestone": true },
-    { "day": 2, "points": 1, "badge": null, "milestone": false }
+    { "day": 1, "points": 2, "badge": null, "frame": null, "milestone": true },
+    { "day": 2, "points": 1, "badge": null, "frame": null, "milestone": false }
   ],
   "balance": 1250,
-  "badges": ["week_warrior"]
+  "badges": ["week_warrior"],
+  "frames": [],
+  "graceDays": 0,
+  "recoveryEnabled": false
 }
 ```
 
@@ -87,6 +94,8 @@ Returns everything the home card and pop-up need. It is safe to call often.
 | `streakBroken` / `previousStreak` | `true` and the old streak length when the user missed a day (used for the "streak reset" message). |
 | `schedule` | Full table, all `cycleLength` entries. The client renders from this, not from its own config. |
 | `balance` | User's Points after any claim. |
+| `frames` | Profile frames the user owns |
+| `graceDays` / `recoveryEnabled` | Reset and recovery settings. The client builds the rules text from these. |
 
 ### `POST /api/v1/daily-reward/claim`
 
@@ -106,7 +115,7 @@ Content-Type: application/json
   "claimId": "clm_8f3a1c",
   "date": "2026-12-05",
   "day": 4,
-  "reward": { "points": 1, "badge": null },
+  "reward": { "points": 1, "badge": null, "frame": null },
   "balance": 1251,
   "currentStreak": 4,
   "streakWasReset": false,
@@ -172,6 +181,11 @@ CREATE TABLE daily_reward_claims (
   UNIQUE (idempotency_key)
 );
 
+CREATE TABLE user_frames (
+  user_id BIGINT NOT NULL, frame VARCHAR(32) NOT NULL, earned_at TIMESTAMP NOT NULL,
+  PRIMARY KEY (user_id, frame)
+);
+
 CREATE TABLE user_badges (
   user_id BIGINT NOT NULL, badge VARCHAR(32) NOT NULL, earned_at TIMESTAMP NOT NULL,
   PRIMARY KEY (user_id, badge)
@@ -190,6 +204,7 @@ Mock QA switches (URL flags, applied once on load):
 | `index.html?mock=claimed` | Already claimed today |
 | `index.html?mock=broken` | Last claim 3 days ago → "streak reset" message |
 | `index.html?mock=streak6` | Today is the Day 7 milestone (badge) |
+| `index.html?mock=streak13` | Today is the Day 14 milestone (profile frame) |
 | `index.html?mock=error` | The next claim fails once with 503 (tests Retry) |
 | `index.html?mockDays=1` | Pretend it's 1 day later (persists; `?mockDays=0` resets) |
 | `index.html?guest=1` / `?guest=0` | Logged-out / logged-in view |

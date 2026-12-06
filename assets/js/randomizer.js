@@ -1,17 +1,19 @@
 /* =========================================================
-   GAME RANDOMIZER: one tap shuffles and lands on a game with Play / Shuffle again
+   GAME RANDOMIZER: one tap shuffles and lands on a game with Play / Shuffle again.
+   Genre filter, recently played games skipped, new and trending games weighted up and labelled.
    ========================================================= */
 const Randomizer = (() => {
   const cfg = RANDOMIZER_CONFIG;
-  let last = null, running = false;
+  let genre = 'All', last = null, running = false;
 
   const weightOf = g => cfg.weights.base * (g.isNew ? cfg.weights.new : 1) * (g.isHot ? cfg.weights.hot : 1) *
     (inActiveCompetition(g) ? cfg.weights.event : 1);
 
   function pool() {
+    const inGenre = GAMES.filter(g => genre === 'All' || g.genre === genre || g.cats.includes(genre));
     const recent = recentGames().slice(0, cfg.excludeRecent);
-    let list = GAMES.filter(g => !recent.includes(g.id));
-    if (!list.length) list = GAMES.filter(g => g.id !== recent[0]);   // tiny catalogue: allow older recents back in
+    let list = inGenre.filter(g => !recent.includes(g.id));
+    if (!list.length) list = inGenre.filter(g => g.id !== recent[0]);   // tiny genre: allow older recents back in
     if (list.length > 1 && last) list = list.filter(g => g.id !== last.id); // "Shuffle again" always changes the game
     return list;
   }
@@ -24,10 +26,16 @@ const Randomizer = (() => {
 
   function ensureSheet() {
     if ($('#rndSheet')) return;
+    const genres = ['All', ...CATEGORIES.map(c => c.name).filter(c => c !== 'Top Chart')];
     document.body.insertAdjacentHTML('beforeend', `
     <div class="modal sheet" id="rndSheet" role="dialog" aria-modal="true" aria-label="${t('rnd.title')}"><div class="modal-box">
       <div class="sheet-head"><h2>${ICON('dice')}${t('rnd.title')}</h2>
         <button class="icon-btn" aria-label="${t('common.close')}" onclick="closeModal('rndSheet')">${ICON('close')}</button></div>
+      <div class="rnd-bar">
+        <label class="rnd-genre"><span class="sr-only">${t('rnd.genre')}</span>${ICON('filter')}
+          <select id="rndGenre">${genres.map(g => `<option value="${esc(g)}">${g === 'All' ? t('rnd.allGenres') : t('cat.' + g)}</option>`).join('')}</select></label>
+        <small class="rnd-skip" id="rndSkip"></small>
+      </div>
       <div class="rnd-stage" id="rndStage" aria-live="polite"></div>
       <div class="rnd-actions">
         <button class="btn-outline lg" id="rndAgain">${ICON('refresh')}${t('rnd.again')}</button>
@@ -35,6 +43,7 @@ const Randomizer = (() => {
       </div>
     </div></div>`);
     $('#rndSheet').onclick = e => { if (e.target.id === 'rndSheet') closeModal('rndSheet'); };
+    $('#rndGenre').onchange = e => { genre = e.target.value; last = null; shuffle(); };
     $('#rndAgain').onclick = () => shuffle();
     $('#rndPlay').onclick = e => { if (last && !running) playGame(last, e); };
   }
@@ -72,9 +81,14 @@ const Randomizer = (() => {
     step();
   }
   function setBusy(b) {
-    $('#rndAgain').disabled = b; $('#rndPlay').disabled = b || !last;
+    $('#rndAgain').disabled = b; $('#rndPlay').disabled = b || !last; $('#rndGenre').disabled = b;
   }
 
-  function open() { ensureSheet(); openModal('rndSheet'); shuffle(); }
+  function open() {
+    ensureSheet();
+    const n = Math.min(recentGames().length, cfg.excludeRecent);
+    $('#rndSkip').textContent = n ? t('rnd.skipping', { n }) : '';
+    openModal('rndSheet'); shuffle();
+  }
   return { open };
 })();

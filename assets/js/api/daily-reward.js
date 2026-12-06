@@ -62,7 +62,7 @@ const DailyRewardAPI = (() => {
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
-  const blank = () => ({ lastClaimDate: null, streakDay: 0, badges: [], receipts: {} });
+  const blank = () => ({ lastClaimDate: null, streakDay: 0, badges: [], frames: [], receipts: {} });
 
   // QA presets
   const preset = params.get('mock');
@@ -73,7 +73,7 @@ const DailyRewardAPI = (() => {
       broken: { ...blank(), lastClaimDate: addDays(today, -3), streakDay: 5 } };
     const m = /^streak(\d+)$/.exec(preset);
     if (m) set[preset] = { ...blank(), lastClaimDate: addDays(today, -1), streakDay: Math.min(+m[1], cfg.cycleLength) };
-    if (set[preset]) save(set[preset]);
+    if (set[preset]) { save(set[preset]); USER.frame = null; saveUser(); }
     if (preset === 'error') sessionStorage.setItem('gz_mock_fail_once', '1');
   }
   // apply QA flags once, so a reload behaves like a real reload
@@ -86,9 +86,9 @@ const DailyRewardAPI = (() => {
 
   // The rules the BACKEND must implement live here for the mock.
   function compute(s, ms) {
-    const today = mmDate(ms), yesterday = addDays(today, -1);
+    const today = mmDate(ms), oldestKept = addDays(today, -1 - cfg.graceDays);   // graceDays: [TO CONFIRM: reset/recovery rules]
     const claimedToday = s.lastClaimDate === today;
-    const continuing = s.lastClaimDate === yesterday;
+    const continuing = !claimedToday && !!s.lastClaimDate && s.lastClaimDate >= oldestKept;
     const streakBroken = !claimedToday && !continuing && s.streakDay > 0;
     let currentStreak = claimedToday || continuing ? s.streakDay : 0;
     const todayDay = claimedToday ? s.streakDay : (continuing ? (s.streakDay % cfg.cycleLength) + 1 : 1);
@@ -111,6 +111,9 @@ const DailyRewardAPI = (() => {
       schedule: dailyRewardSchedule(),
       balance: USER.point,
       badges: s.badges,
+      frames: s.frames || [],
+      graceDays: cfg.graceDays,
+      recoveryEnabled: cfg.recoveryEnabled,
     };
   }
 
@@ -137,11 +140,13 @@ const DailyRewardAPI = (() => {
       const reward = dailyRewardSchedule()[c.todayDay - 1];
       s.lastClaimDate = c.today; s.streakDay = c.todayDay;
       if (reward.badge && !s.badges.includes(reward.badge)) s.badges.push(reward.badge);
+      s.frames = s.frames || [];
+      if (reward.frame && !s.frames.includes(reward.frame)) { s.frames.push(reward.frame); USER.frame = reward.frame; }
       USER.point += reward.points; saveUser();
       const body = {
         claimId: 'mock-' + c.today + '-' + Math.random().toString(36).slice(2, 8),
         date: c.today, day: c.todayDay,
-        reward: { points: reward.points, badge: reward.badge },
+        reward: { points: reward.points, badge: reward.badge, frame: reward.frame },
         balance: USER.point,
         currentStreak: c.todayDay,
         streakWasReset: c.streakBroken,

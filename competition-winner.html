@@ -15,7 +15,7 @@
 <body>
 <div class="comp-head"><div class="wrap">
   <div class="seg"><a href="competition.html" data-i18n="comp.competition"></a><a href="competition-winner.html" class="active" data-i18n="comp.winner"></a></div>
-  <div class="tabs" id="tabs"><a data-t="Daily" class="active" data-i18n="period.Daily"></a><a data-t="Weekly" data-i18n="period.Weekly"></a><a data-t="Monthly" data-i18n="period.Monthly"></a></div>
+  <div class="tabs" id="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="Daily" data-i18n="period.Daily"></button><button role="tab" aria-selected="false" data-t="Weekly" data-i18n="period.Weekly"></button><button role="tab" aria-selected="false" data-t="Monthly" data-i18n="period.Monthly"></button></div>
 </div></div>
 <main class="wrap">
   <div class="filter-row">
@@ -41,7 +41,7 @@ function render(period) {
     </article>`).join('')
   : `<div class="empty"><img src="https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png" alt="">${t('comp.winnerNotFound')}</div>`;
 }
-$('#tabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; $('#tabs').querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a)); render(a.dataset.t); };
+bindTabs($('#tabs'), render);
 render('Daily');
 </script>
 </body>

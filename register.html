@@ -20,12 +20,16 @@
 </div>
 <main class="wrap"><form class="card auth-card">
   <h1 style="font-size:20px;margin-bottom:16px" data-i18n="auth.signUp"></h1>
-  <input class="field" type="email" data-i18n-ph="auth.email" autocomplete="email">
+  <label class="f-label" for="f-email" data-i18n="auth.email"></label>
+  <input id="f-email" class="field" type="email" autocomplete="email">
   <p class="hint" data-i18n="auth.emailHint"></p>
-  <input class="field" type="tel" data-i18n-ph="auth.phone" autocomplete="tel" required>
+  <label class="f-label" for="f-phone" data-i18n="auth.phone"></label>
+  <input id="f-phone" class="field" type="tel" autocomplete="tel" required>
   <p class="hint"><span class="req">*</span> <span data-i18n="auth.phoneHint"></span></p>
-  <input class="field" type="password" data-i18n-ph="auth.password" autocomplete="new-password">
-  <input class="field" type="password" data-i18n-ph="auth.retype" autocomplete="new-password">
+  <label class="f-label" for="f-password" data-i18n="auth.password"></label>
+  <input id="f-password" class="field" type="password" autocomplete="new-password">
+  <label class="f-label" for="f-retype" data-i18n="auth.retype"></label>
+  <input id="f-retype" class="field" type="password" autocomplete="new-password">
   <p class="pkg-title" data-i18n="auth.package"></p>
   <label class="pkg"><input type="radio" name="pkg" checked><small data-i18n="auth.pkgBasic"></small><b data-i18n="auth.freeTrial"></b><span data-i18n="auth.freeTrialSub"></span></label>
   <label class="pkg"><input type="radio" name="pkg"><small data-i18n="auth.pkgBusiness"></small><b>IDR 1.000/Day</b><span data-i18n="auth.daily"></span></label>

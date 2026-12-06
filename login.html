@@ -20,8 +20,10 @@
 </div>
 <main class="wrap"><form class="card auth-card">
   <h1 style="font-size:20px;margin-bottom:16px" data-i18n="auth.signIn"></h1>
-  <input class="field" type="text" data-i18n-ph="auth.user" autocomplete="username">
-  <input class="field" type="password" data-i18n-ph="auth.password" autocomplete="current-password">
+  <label class="f-label" for="f-user" data-i18n="auth.user"></label>
+  <input id="f-user" class="field" type="text" autocomplete="username">
+  <label class="f-label" for="f-password" data-i18n="auth.password"></label>
+  <input id="f-password" class="field" type="password" autocomplete="current-password">
   <a href="forgot-password.html" class="link-sm" data-i18n="auth.forgot"></a>
   <button class="btn-gold lg" type="submit" data-i18n="auth.signIn"></button>
   <p class="auth-foot"><span data-i18n="auth.noAccount"></span> <a href="register.html" data-i18n="auth.signUp"></a></p>

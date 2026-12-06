@@ -24,8 +24,20 @@ const USER = (() => {
 const saveUser = () => { try { localStorage.setItem('gz_demo_user', JSON.stringify(USER)); } catch (e) {} };
 saveUser();
 
-const HOME_REWARDS = ['Reward-wuling-airev','Reward-iphone-14','Reward-ipad-pro','Reward-macbook-pro']
-  .map(n => A(`assets/upload/games_image/${n}-anim-320x150.gif`));
+// Home Rewards slideshow. kind: 'win' = Special Competition prize, 'exchange' = swap Points for it.
+// rewardId links to reward-detail.html (see REWARDS below); the banner text is baked into the image in English.
+const HOME_REWARDS = [
+  ['playstation-5', 'PlayStation 5', 'win', 17],
+  ['samsung-galaxy-a71', 'Samsung Galaxy A71', 'exchange', 11],
+  ['rog-strix-g15', 'ROG Strix G15', 'exchange', 10],
+  ['apple-watch-8', 'Apple Watch Series 8', 'exchange', 9],
+  ['dji-mavic-3', 'DJI Mavic 3', 'exchange', 8],
+  ['nintendo-switch-2', 'Nintendo Switch Gen 2', 'exchange', 7],
+  ['sony-tws', 'TWS Sony', 'exchange', 6],
+  ['xiaomi-pad-5', 'Xiaomi Pad 5', 'exchange', 5],
+  ['wuling-air-ev', 'Wuling Air ev', 'win', 4],
+  ['ipad-pro', 'iPad Pro', 'win', 3],
+].map(([file, name, kind, rewardId]) => ({ img: `assets/images/banners/${file}.webp`, name, kind, rewardId }));
 
 const LEADERS = [
   ['Budi Santoso', 825], ['Dewi Indah Sari', 800], ['Aditya Pratama', 780],
@@ -76,6 +88,12 @@ const SHOTS = {
 const gamesIn = cat => GAMES.filter(g => g.cats.includes(cat));
 const gameById = id => GAMES.find(g => g.id === +id);
 
+// Rewards with a new 960x450 banner in assets/images/banners/ (by reward id); the rest keep the original image.
+const REWARD_BANNERS = {
+  2: 'iphone-14-pro-max', 3: 'ipad-pro', 4: 'wuling-air-ev', 5: 'xiaomi-pad-5', 6: 'sony-tws', 7: 'nintendo-switch-2',
+  8: 'dji-mavic-3', 9: 'apple-watch-8', 10: 'rog-strix-g15', 11: 'samsung-galaxy-a71', 17: 'playstation-5',
+};
+
 // Rewards: [name, price, image file in /assets/upload/prize_icon/, tab]
 const REWARDS = [
   ['Macbook pro 2023',80000,'bd3dfeef2c7893f387a9cafeefb29513.gif','special'],
@@ -102,7 +120,8 @@ const REWARDS = [
   ['OVO Rp. 100.000',1000,'a6708df8deaf26e5b91d485c62963c3e.jpg','balance'],
   ['Airtime $5',50,'77a190a43522c8665209101dfe4e95f7.png','balance'],
   ['Airtime $2',25,'bb54ae74a0fc9797d42efd9fe852b3c8.png','balance'],
-].map(([name, price, file, tab], i) => ({ id: i + 1, name, price, tab, img: A('assets/upload/prize_icon/' + file) }));
+].map(([name, price, file, tab], i) => ({ id: i + 1, name, price, tab,
+  img: REWARD_BANNERS[i + 1] ? `assets/images/banners/${REWARD_BANNERS[i + 1]}.webp` : A('assets/upload/prize_icon/' + file) }));
 
 // Competition winners (Winner tab)
 const WINNERS = [
@@ -133,6 +152,8 @@ const COMPETITIONS = {
     title: { en: 'Sport Week Cup', my: 'အားကစား ရက်သတ္တပတ် ဖလား' },
     entry: { en: 'Free for subscribers, unlimited plays', my: 'စာရင်းသွင်းသူများ အခမဲ့၊ အကန့်အသတ်မရှိ ကစားနိုင်' },
     prize: { en: 'Top 3 share 10,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 10,000 ခွဲဝေ' },
+    entryFee: 0,   // Points to join; 0 = free. [TO CONFIRM: reward type] [TO CONFIRM: fee amount]
+    myRank: 4,     // the logged-in player's position; null if they haven't played yet. Demo value, comes from the backend.
     gameIds: gamesByName(['Hoop Star HD', 'Urban Soccer', 'Tennis Open 2022', 'Basketball']).map(g => g.id),
     img: SHOTS['Hoop Star HD'][1], game: 'Hoop Star HD',
     startsAt: mmtMidnight(-4), endsAt: mmtMidnight(3),
@@ -142,6 +163,8 @@ const COMPETITIONS = {
     title: { en: 'Racing Rush', my: 'ပြိုင်ကား အပြေးပြိုင်ပွဲ' },
     entry: { en: 'Free for subscribers', my: 'စာရင်းသွင်းသူများ အခမဲ့' },
     prize: { en: 'Top 3 share 3,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 3,000 ခွဲဝေ' },
+    entryFee: 0,   // [TO CONFIRM: reward type] [TO CONFIRM: fee amount]
+    myRank: null,
     gameIds: gamesByName(['Kart Racing Pro', 'Moto Fury']).map(g => g.id),
     img: gamesByName(['Kart Racing Pro'])[0].icon, game: 'Kart Racing Pro',
     startsAt: mmtMidnight(3), endsAt: mmtMidnight(4),

@@ -16,7 +16,7 @@
 </head>
 <body>
 <main class="wrap">
-  <section class="card pf-hero"><span class="avatar-btn"><span id="pfInit"></span></span>
+  <section class="card pf-hero"><span class="avatar-btn" id="pfAvatar"><span id="pfInit"></span></span>
     <div><h1 id="pfName" style="font-size:18px"></h1><div class="points" id="pfPoints"></div></div></section>
   <div class="pf-stats">
     <div><b id="pfStreak">…</b><small data-i18n="pf.streak"></small></div>
@@ -37,7 +37,10 @@ $('#pfPoints').innerHTML = COIN() + fmt(USER.point);
 $('#pfWin').textContent = USER.win; $('#pfLose').textContent = USER.lose;
 DailyRewardAPI.status().then(s => {
   $('#pfStreak').textContent = t('pf.days', { n: s.currentStreak });
-  if (s.badges.length) $('#pfBadges').innerHTML = s.badges.map(b => `<span class="badge">${ICON('medal')}${t('badge.' + b)}</span>`).join('');
+  if (s.frames.length) $('#pfAvatar').classList.add('framed');
+  const items = [...s.badges.map(b => `<span class="badge">${ICON('medal')}${t('badge.' + b)}</span>`),
+                 ...s.frames.map(f => `<span class="badge frame">${ICON('frame')}${t('frame.' + f)}</span>`)];
+  if (items.length) $('#pfBadges').innerHTML = items.join('');
 }).catch(() => {});
 const row = (ic, label, attrs, end = ICON('next')) => `<li><${attrs.startsWith('href') ? 'a' : 'button'} ${attrs}>${ICON(ic)}${label}<span class="end">${end}</span></${attrs.startsWith('href') ? 'a' : 'button'}></li>`;
 $('#pfList').innerHTML = [
