@@ -39,15 +39,15 @@ async function ownedCosmetics() {
 }
 
 const userHandle = () => '@' + (USER.username || USER.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-const avatarInner = () => (USER.avatar && window.Avatar && Avatar(USER.avatar)) || esc(USER.name.split(' ').map(w => w[0]).slice(0, 2).join(''));
+const avatarInner = id => (id && window.Avatar && Avatar(id)) || (USER.avatar && window.Avatar && Avatar(USER.avatar)) || esc(USER.name.split(" ").map(w => w[0]).slice(0, 2).join(""));
 
 // The round profile picture with its frame (if one is equipped and still owned)
-function AvatarFrame(frameId, cls = '') {
+function AvatarFrame(frameId, cls = "", avatarId = null) {
   const f = CUSTOMIZE.frames.find(x => x.id === frameId);
   // The picture is a little larger than the frame's hole (x1.04) so the ring covers its edge; the frame image is placed from the hole's measured centre and diameter.
   let img = '';
   if (f) { const k = 100 / (f.d * 1.04); img = `<img class="frame-img" src="${f.img}" alt="" style="width:${(f.w * k).toFixed(1)}%;left:${(50 - f.cx * k).toFixed(1)}%;top:${(50 - f.cy * k).toFixed(1)}%">`; }
-  return `<div class="pf-av ${cls}${f ? ' framed' : ''}"><span class="pf-av-circle">${avatarInner()}</span>${img}</div>`;
+  return `<div class="pf-av ${cls}${f ? ' framed' : ''}"><span class="pf-av-circle">${avatarInner(avatarId)}</span>${img}</div>`;
 }
 
 // A badge as a round medallion (locked = padlock, greyed out)

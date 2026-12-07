@@ -12,15 +12,28 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/avatars.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/config/customize.config.js"></script>
 </head>
 <body>
 <main class="wrap">
   <div class="sec-head"><h1 class="sec-title" data-i18n="lb.title"></h1></div>
+  <section class="lb-podium" id="podium" aria-label="Top 3"></section>
   <ul class="card leaderboard" id="leaderboard"></ul>
 </main>
 <script>
 Shell({ nav: 'leaderboard' });
-$('#leaderboard').innerHTML = LEADERS.map(LeaderRow).join('');
+
+// Top 3 on a podium: 2nd | 1st | 3rd
+const slot = (l, i) => `<div class="pd pd${i + 1}">
+  ${i === 0 ? `<span class="pd-crown" aria-hidden="true">${ICON('crown')}</span>` : ''}
+  ${LeaderAvatar(l, 'pd-av')}
+  <h3>${esc(l.name)}</h3>
+  <span class="lb-point">${PT('sm')}${fmt(l.point)}</span>
+  ${LeaderBadges(l)}
+  <div class="base" aria-label="${t('lb.rank', { n: i + 1 })}"><b>${i + 1}</b></div></div>`;
+const top3 = LEADERS.slice(0, 3);
+$('#podium').innerHTML = [1, 0, 2].filter(i => top3[i]).map(i => slot(top3[i], i)).join('');
+$('#leaderboard').innerHTML = LEADERS.slice(3).map((l, i) => LeaderRow(l, i + 3)).join('');
 </script>
 </body>
 </html>

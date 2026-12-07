@@ -42,10 +42,19 @@ const HOME_REWARDS = [
   ['ipad-pro', 'iPad Pro', 'win', 3],
 ].map(([file, name, kind, rewardId]) => ({ img: `assets/images/banners/${file}.webp`, name, kind, rewardId }));
 
+// Demo: what each top player has equipped (the backend sends avatar, frameEq and badgesEq per player)
+const LEADER_LOOKS = [
+  { avatar: "lion", frame: "gold_frame" }, { avatar: "tiger", frame: "champion_frame" }, { avatar: "bear", frame: "top10_frame" },
+  { avatar: "cat" }, { avatar: "fox", frame: "top10_frame" }, { avatar: "rabbit" }, { avatar: "penguin" }, { avatar: "dog", frame: "top10_frame" },
+  { avatar: "horse" }, { avatar: "sheep" }, { avatar: "raccoon" }, { avatar: "giraffe" }, { avatar: "chicken" }, { avatar: "polar" },
+  { avatar: "goat" }, { avatar: "cow" }, { avatar: "pig" }, { avatar: "elephant" }, { avatar: "deer" }, { avatar: "gorilla" },
+];
 const LEADERS = [
-  ['Budi Santoso', 825], ['Dewi Indah Sari', 800], ['Aditya Pratama', 780],
-  ['Siti Nurul Hidayah', 600], ['Rizki Wahyu Nugroho', 589], ['Anisa Putri Cahaya', 550],
-].map(([name, point], i) => ({ name, point, status: 'Subscribed', img: IMG(`img_people_0${i + 1}.png`) }));
+  ["Budi Santoso", 825], ["Dewi Indah Sari", 800], ["Aditya Pratama", 780], ["Siti Nurul Hidayah", 600], ["Rizki Wahyu Nugroho", 589],
+  ["Anisa Putri Cahaya", 550], ["Fajar Ramadhan", 521], ["Maya Lestari", 498], ["Hendra Wijaya", 476], ["Putri Ayu Ningrum", 455],
+  ["Agus Setiawan", 430], ["Nadia Kusuma", 412], ["Yoga Prasetyo", 390], ["Rina Marlina", 371], ["Dimas Anggara", 350],
+  ["Lestari Wulandari", 332], ["Bayu Saputra", 310], ["Citra Dewanti", 295], ["Eko Purnomo", 274], ["Wulan Safitri", 250],
+].map(([name, point], i) => ({ name, point, status: "Subscribed", img: IMG(`img_people_0${(i % 6) + 1}.png`), ...LEADER_LOOKS[i] }));
 
 const CATEGORIES = [
   ['Top Chart','champ'], ['Puzzle','puzzle'], ['PVP','pvp'], ['Arcade','arcade'], ['Racing','racing'],
@@ -98,6 +107,7 @@ const REWARD_BANNERS = {
   // newer banners are JPEG (the value includes the extension)
   1: 'macbook-pro-2023.jpg', 13: 'data-1gb.jpg', 14: 'data-500mb.jpg', 15: 'data-100mb.jpg', 16: 'emoney-100k.jpg',
   18: 'akg-y50.jpg', 19: 'apple-watch-4.jpg', 20: 'airtime-10.jpg',
+  21: 'gopay-100k.jpg', 23: 'airtime-5.jpg', 24: 'airtime-2.jpg',
 };
 
 // Rewards: [name, price, image file in /assets/upload/prize_icon/, tab]

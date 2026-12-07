@@ -368,6 +368,33 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 .leaderboard .top1 .pos{color:var(--gold)}
 .leaderboard .top2 .pos{color:#dfe6f7}
 .leaderboard .top3 .pos{color:#e39a5f}
+.leaderboard .lb-av{width:44px;height:44px;margin:0 6px;flex:none}
+.leaderboard .lb-av .pf-av-circle{font-size:15px}
+.leaderboard .lb-av.framed{margin:0 8px 0 6px}
+.lb-badges{display:flex;gap:4px;margin-top:3px}
+.lb-badges .medal{width:24px;height:24px}
+.lb-badges .medal-lock{display:none}
+
+/* Top 3 podium: 2nd | 1st | 3rd */
+.lb-podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;align-items:end;margin-bottom:var(--space-card);padding:20px 8px 0;overflow:hidden;border-radius:var(--radius-lg);background:var(--surface)}
+.pd{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.pd .lb-av{margin:0}
+.pd1 .lb-av{width:84px;height:84px;margin-top:6px}
+.pd2 .lb-av,.pd3 .lb-av{width:64px;height:64px}
+.pd .lb-av.framed{margin-top:26px;margin-bottom:12px}
+.pd .lb-av .pf-av-circle{font-size:22px}
+.pd-crown{display:none}
+.pd h3{max-width:100%;margin-top:6px;font-family:var(--font);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd .lb-point{justify-content:center;margin:2px 0 14px;font-size:14px}
+.pd1 .lb-point{color:var(--gold);font-size:16px}
+.pd .lb-badges{justify-content:center;margin:8px 0 12px}
+.pd .lb-badges .medal{width:26px;height:26px}
+.pd .base{display:flex;justify-content:center;align-items:flex-start;width:100%;padding-top:10px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;font-family:var(--display)}
+.pd .base b{font-size:30px;line-height:1}
+.pd1 .base{height:96px;background:var(--gold);color:var(--gold-ink)}
+.pd1 .base b{font-size:40px}
+.pd2 .base{height:68px;background:#9db4e6;color:#10214a}
+.pd3 .base{height:52px;background:#d8924f;color:#2b1500}
 .lb-name{flex:1;min-width:0}
 .lb-name h3{font-family:var(--font);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-name small{font-size:12px;color:var(--muted)}
@@ -455,7 +482,7 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 .pf-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-card) 0 0}
 .pf-av{position:relative;width:132px;height:132px;margin-top:14px}
 .pf-av-circle{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--blue-lo);font-family:var(--display);font-weight:700;font-size:44px;color:#fff}
-.pf-av-circle svg,.av-big svg,.avatar-btn .has-av svg{display:block;width:100%;height:100%}
+.pf-av-circle svg,.av-big svg,.avatar-btn .has-av svg,.pf-av-circle img.av,.avatar-btn .has-av img.av,.av-opt img.av{object-fit:cover;display:block;width:100%;height:100%}
 .pf-av .frame-img{position:absolute;max-width:none;height:auto;pointer-events:none;z-index:1}
 .pf-av.framed{margin-top:40px;margin-bottom:12px}
 .ring-gold{--fr:var(--gold)}.ring-hot{--fr:var(--hot)}.ring-blue{--fr:var(--blue)}
@@ -685,3 +712,48 @@ html[lang="my"] .auth-collage p{font-family:var(--font);font-size:16px;line-heig
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Upload photo tile (first cell of the avatar grid) */
+.av-opt img.av{border-radius:50%}
+.av-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed var(--line-2);color:var(--ink-2);background:var(--surface)}
+.av-upload .ic{width:22px;height:22px}
+.av-upload small{font-size:10px;line-height:1.1;color:var(--muted)}
+
+/* ---------- Compact, landscape cards (shorter, less vertical scrolling) ---------- */
+/* Tournament card on Home: about 2:1 instead of a tall block */
+.hero{min-height:0}
+.hero-top{padding:12px 14px 0}
+.hero-body{padding:34px 16px 16px}
+.hero h2{font-size:21px}
+.hero .meta{margin:6px 0 14px;font-size:12px}
+.hero .meta .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero .meta .fee .ic{width:14px;height:14px}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero-foot .countdown{flex:1;min-width:0;margin:0;gap:0}
+.hero-foot .countdown .lbl{font-size:11px;margin-bottom:2px}
+.hero-foot .cd-box{min-width:0;flex:1;max-width:44px}
+.hero-foot .cd-box b{font-size:25px}
+.hero-foot .cd-box + .cd-box::before{font-size:22px;left:-3px}
+.hero-foot .cd-box small{font-size:10px}
+.hero-foot .hero-actions{flex:none;width:106px;flex-direction:column;gap:6px}
+.hero-foot .hero-actions .btn-gold{flex:none;min-height:42px;padding:0 10px;font-size:14px}
+.hero-foot .hero-actions .btn-outline{flex:none;min-height:34px;padding:0 8px;font-size:12px}
+.hero.empty-hero .hero-actions{flex-direction:row}
+
+/* Daily reward card: tighter */
+.dr-card{padding:16px}
+.dr-head .sub{display:none}
+.dr-head h2{font-size:17px}
+.dr-strip{margin:14px 0 4px}
+.dr-track{margin:16px 6px 0;height:22px}
+.dr-caption{margin:8px 0 0}
+.dr-rule{margin:6px 0 8px}
+.dr-card .btn-gold.lg,.dr-card .btn-outline.lg{margin-top:10px;min-height:46px}
+.dr-claim{margin-top:10px}
+.streak-chip{margin-top:6px}
+.hero-body{padding-top:22px}
+.hero-foot .countdown{flex:1 1 auto}
+.hero-foot .cd-box{flex:none;width:35px;min-width:35px;max-width:none}
+.hero-foot .cd-box b{font-size:24px}
+.hero-foot .hero-actions{width:112px}
+.hero-foot .hero-actions .btn-gold{min-height:46px}

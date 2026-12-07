@@ -45,6 +45,7 @@ const ICON_PATHS = {
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   resume: '<path d="M8 5v14l11-7z"/>',
   filter: '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
   frame: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2 2.9-3 5-3s3.8 1 5 3"/>',
   ticket: '<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v1h18v-1a2 2 0 0 1 0-4 2 2 0 0 1 0-4V7H3z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
@@ -296,9 +297,16 @@ document.addEventListener('click', e => {
   const g = gameById(b.dataset.play); if (g) playGame(g, e);
 });
 
+// A player's badges as small medals (needs customize.config.js; plain text fallback without it)
+const LeaderBadges = () => '';   // the leaderboard shows frames only, not badges
+// Avatar with the player's frame; falls back to the photo for players without an avatar
+const LeaderAvatar = (l, cls = '') => l.avatar && window.AvatarFrame
+  ? AvatarFrame(l.frame || null, 'lb-av ' + cls, l.avatar)
+  : `<img class="av" src="${l.img}" alt="" loading="lazy" width="44" height="44">`;
+
 const LeaderRow = (l, i) => `
-  <li class="${i < 3 ? 'top' + (i + 1) : ''}"><span class="pos">${i + 1}</span><img class="av" src="${l.img}" alt="" loading="lazy" width="44" height="44">
-  <div class="lb-name"><h3>${esc(l.name)}</h3><small>${t('lb.subscribed')}</small></div>
+  <li class="${i < 3 ? 'top' + (i + 1) : ''}"><span class="pos">${i + 1}</span>${LeaderAvatar(l)}
+  <div class="lb-name"><h3>${esc(l.name)}</h3>${LeaderBadges(l) || `<small>${t('lb.subscribed')}</small>`}</div>
   <span class="lb-point">${PT('sm')}${fmt(l.point)}</span></li>`;
 
 const RewardCard = r => `

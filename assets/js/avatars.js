@@ -103,6 +103,8 @@
   window.AVATAR_IDS = ORDER;
   /* Avatar('fox') returns an <svg> string that fills its container as a circle. */
   window.Avatar = id => {
+    // 'photo' = the player's own uploaded picture (USER.photo, a small square data URL)
+    if (id === 'photo') return typeof USER !== 'undefined' && USER.photo ? `<img class="av" src="${USER.photo}" alt="" width="128" height="128">` : '';
     const a = L[id]; if (!a) return '';
     return `<svg class="av" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="avc-${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>` +
       `<g clip-path="url(#avc-${id})"><rect width="100" height="100" fill="${a[0]}"/>${a[1]()}</g></svg>`;

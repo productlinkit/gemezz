@@ -67,10 +67,16 @@ function renderPanel() {
   document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
 
   if (tab === 'avatar') {
-    p.innerHTML = `<p class="cz-note">${t('av.sub')}</p><div class="av-grid" role="radiogroup" aria-label="${t('ep.avatar')}">${AVATAR_IDS.map(id => {
-      const on = USER.avatar === id;
-      return `<button type="button" class="av-opt${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-av="${id}" aria-label="${esc(t('av.' + id))}">${Avatar(id)}<span class="tick">${ICON('check')}</span></button>`;
-    }).join('')}</div>`;
+    const opt = (id, label) => { const on = USER.avatar === id;
+      return `<button type="button" class="av-opt${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-av="${id}" aria-label="${esc(label)}">${Avatar(id)}<span class="tick">${ICON('check')}</span></button>`; };
+    p.innerHTML = `<p class="cz-note">${t('av.sub')}</p>
+      <div class="av-grid" role="radiogroup" aria-label="${t('ep.avatar')}">
+        <button type="button" class="av-opt av-upload" id="avUpload" aria-label="${t('ep.upload')}">${ICON('camera')}<small>${t('ep.upload')}</small></button>
+        ${USER.photo ? opt('photo', t('ep.photo')) : ''}
+        ${AVATAR_IDS.map(id => opt(id, t('av.' + id))).join('')}
+      </div>
+      <input type="file" id="avFile" accept="image/*" hidden>
+      <p class="cz-note" style="margin-top:16px">${t('ep.uploadHint')}</p>`;
   }
 
   if (tab === 'frames') {
@@ -117,6 +123,7 @@ const save = () => {
 document.addEventListener('click', e => {
   const tb = e.target.closest('[data-tab]');
   if (tb) { tab = tb.dataset.tab; return renderPanel(); }
+  if (e.target.closest('#avUpload')) return $('#avFile').click();
   const av = e.target.closest('[data-av]');
   if (av) { USER.avatar = av.dataset.av; return save(); }
   const f = e.target.closest('[data-frame]');
@@ -138,6 +145,23 @@ document.addEventListener('click', e => {
     else USER.pins = [...pins, id];
     save();
   }
+});
+// Own photo: cropped to a centred square and shrunk to 256 px in the browser, so only a small image is stored
+document.addEventListener('change', e => {
+  if (e.target.id !== 'avFile') return;
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type) || file.size > 10 * 1024 * 1024) return toast(t('ep.photoErr'));
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const s = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = 256;
+    c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256);
+    URL.revokeObjectURL(url);
+    USER.photo = c.toDataURL('image/jpeg', 0.85); USER.avatar = 'photo';
+    saveUser(); render(); toast(t('ep.photoSaved'));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(t('ep.photoErr')); };
+  img.src = url;
 });
 $('#czTabs').addEventListener('keydown', e => {
   const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;

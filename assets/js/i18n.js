@@ -51,7 +51,7 @@ const I18N = {
     'comp.startDate': 'Start date', 'comp.endDate': 'End date',
     'period.Daily': 'Daily', 'period.Weekly': 'Weekly', 'period.Monthly': 'Monthly',
 
-    'lb.title': 'Top players', 'lb.game': 'Leaderboard', 'lb.subscribed': 'Subscribed', 'lb.notAvailable': 'Players not available', 'lb.point': '{n} pts', 'lb.point.one': '{n} pt',
+    'lb.rank': 'Rank {n}', 'lb.title': 'Top players', 'lb.game': 'Leaderboard', 'lb.subscribed': 'Subscribed', 'lb.notAvailable': 'Players not available', 'lb.point': '{n} pts', 'lb.point.one': '{n} pt',
     'gd.more': 'More games', 'gd.launching': 'Starting {name}…',
     'rw.title': 'Rewards', 'rw.balance': 'Balance', 'rw.gadget': 'Gadget', 'rw.special': 'Special prize', 'rw.redeem': 'Redeem',
     's.placeholder': 'Search games', 's.hint': 'Type a game name', 's.found': '{n} games found', 's.none': 'No games found',
@@ -78,6 +78,7 @@ const I18N = {
     'av.horse': 'Horse', 'av.sheep': 'Sheep', 'av.raccoon': 'Raccoon', 'av.fox': 'Fox', 'av.rabbit': 'Rabbit', 'av.cat': 'Cat', 'av.giraffe': 'Giraffe', 'av.penguin': 'Penguin',
     'av.bear': 'Bear', 'av.chicken': 'Chicken', 'av.dog': 'Dog', 'av.polar': 'Polar bear', 'av.lion': 'Lion', 'av.goat': 'Goat', 'av.cow': 'Cow', 'av.pig': 'Pig',
     'av.elephant': 'Elephant', 'av.deer': 'Deer', 'av.tiger': 'Tiger', 'av.gorilla': 'Gorilla',
+    'ep.upload': 'Upload photo', 'ep.photo': 'Your photo', 'ep.photoErr': 'Choose a JPG, PNG or WebP image under 10 MB.', 'ep.photoSaved': 'Photo updated', 'ep.uploadHint': 'Your photo is cropped to a square. Photos are reviewed and may be removed if they break the rules.',
     'ep.title': 'Edit profile', 'ep.avatar': 'Profile picture', 'ep.change': 'Change avatar', 'ep.username': 'Username',
     'ep.hint': '3 to 16 letters, numbers or underscores. You can change it any time.', 'ep.save': 'Save', 'ep.saved': 'Profile saved',
     'ep.errLen': 'Use 3 to 16 characters.', 'ep.errChars': 'Only letters, numbers and underscores.', 'ep.taken': 'That username is not available.',
@@ -137,7 +138,7 @@ const I18N = {
     'comp.startDate': 'စတင်ရက်', 'comp.endDate': 'ပြီးဆုံးရက်',
     'period.Daily': 'နေ့စဉ်', 'period.Weekly': 'အပတ်စဉ်', 'period.Monthly': 'လစဉ်',
 
-    'lb.title': 'ထိပ်တန်းကစားသမားများ', 'lb.game': 'အဆင့်ဇယား', 'lb.subscribed': 'စာရင်းသွင်းထားသည်', 'lb.notAvailable': 'ကစားသမား မရှိသေးပါ', 'lb.point': '{n} ပွိုင့်',
+    'lb.rank': 'အဆင့် {n}', 'lb.title': 'ထိပ်တန်းကစားသမားများ', 'lb.game': 'အဆင့်ဇယား', 'lb.subscribed': 'စာရင်းသွင်းထားသည်', 'lb.notAvailable': 'ကစားသမား မရှိသေးပါ', 'lb.point': '{n} ပွိုင့်',
     'gd.more': 'အခြားဂိမ်းများ', 'gd.launching': '{name} စတင်နေသည်…',
     'rw.title': 'ဆုလက်ဆောင်များ', 'rw.balance': 'ငွေဖြည့်', 'rw.gadget': 'ပစ္စည်း', 'rw.special': 'အထူးဆု', 'rw.redeem': 'လဲလှယ်မည်',
     's.placeholder': 'ဂိမ်းရှာရန်', 's.hint': 'ဂိမ်းအမည် ရိုက်ထည့်ပါ', 's.found': 'ဂိမ်း {n} ခု တွေ့ရှိသည်', 's.none': 'ဂိမ်း မတွေ့ပါ',
@@ -164,6 +165,7 @@ const I18N = {
     'av.horse': 'မြင်း', 'av.sheep': 'သိုး', 'av.raccoon': 'ရက်ကွန်း', 'av.fox': 'မြေခွေး', 'av.rabbit': 'ယုန်', 'av.cat': 'ကြောင်', 'av.giraffe': 'သစ်ကုလားအုတ်', 'av.penguin': 'ပင်ဂွင်း',
     'av.bear': 'ဝက်ဝံ', 'av.chicken': 'ကြက်', 'av.dog': 'ခွေး', 'av.polar': 'ဝက်ဝံဖြူ', 'av.lion': 'ခြင်္သေ့', 'av.goat': 'ဆိတ်', 'av.cow': 'နွား', 'av.pig': 'ဝက်',
     'av.elephant': 'ဆင်', 'av.deer': 'သမင်', 'av.tiger': 'ကျား', 'av.gorilla': 'ဂေါ်ရီလာ',
+    'ep.upload': 'ဓာတ်ပုံတင်မည်', 'ep.photo': 'သင့်ဓာတ်ပုံ', 'ep.photoErr': '10 MB အောက် JPG၊ PNG သို့မဟုတ် WebP ပုံ ရွေးပါ။', 'ep.photoSaved': 'ဓာတ်ပုံ ပြောင်းပြီးပါပြီ', 'ep.uploadHint': 'သင့်ဓာတ်ပုံကို လေးထောင့်ကျကျ ဖြတ်ပါမည်။ ဓာတ်ပုံများကို စစ်ဆေးမည်ဖြစ်ပြီး စည်းမျဉ်းချိုးဖောက်ပါက ဖယ်ရှားနိုင်ပါသည်။',
     'ep.title': 'ပရိုဖိုင်ပြင်မည်', 'ep.avatar': 'ပရိုဖိုင်ပုံ', 'ep.change': 'ပုံပြောင်းမည်', 'ep.username': 'အသုံးပြုသူအမည်',
     'ep.hint': 'စာလုံး၊ ဂဏန်း သို့မဟုတ် _ ၃ လုံးမှ ၁၆ လုံးအထိ။ အချိန်မရွေး ပြောင်းနိုင်ပါသည်။', 'ep.save': 'သိမ်းမည်', 'ep.saved': 'ပရိုဖိုင် သိမ်းပြီးပါပြီ',
     'ep.errLen': '၃ လုံးမှ ၁၆ လုံးအထိ သုံးပါ။', 'ep.errChars': 'စာလုံး၊ ဂဏန်းနှင့် _ သာ သုံးနိုင်ပါသည်။', 'ep.taken': 'ဤအမည်ကို မသုံးနိုင်ပါ။',
