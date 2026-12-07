@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c14">
+<title>Edit profile - Gemezz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/avatars.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/config/daily-reward.config.js"></script>
+<script src="assets/js/api/daily-reward.js"></script>
+<script src="assets/js/config/customize.config.js"></script>
+</head>
+<body class="no-nav">
+<main class="wrap">
+  <section class="cz-hero" aria-live="polite">
+    <div id="czPreview"></div>
+    <b id="czName"></b>
+    <span class="cz-handle" id="czHandle"></span>
+    <div class="cz-medals" id="czMedals"></div>
+  </section>
+
+  <form class="ep-sec" id="epForm" novalidate>
+    <label class="ep-label" for="epUser" data-i18n="ep.username"></label>
+    <div class="ep-row">
+      <div class="ep-input"><span aria-hidden="true">@</span><input id="epUser" type="text" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="epHint epErr"></div>
+      <button class="btn-gold" type="submit" data-i18n="ep.save"></button>
+    </div>
+    <p class="ep-hint" id="epHint" data-i18n="ep.hint"></p>
+    <p class="ep-err" id="epErr" role="alert"></p>
+  </form>
+
+  <div class="tabs cz-tabs" role="tablist" id="czTabs">
+    <button role="tab" id="tab-avatar" aria-controls="panel" data-tab="avatar" data-i18n="cz.tabAvatar"></button>
+    <button role="tab" id="tab-frames" aria-controls="panel" data-tab="frames" data-i18n="cz.tabFrames"></button>
+    <button role="tab" id="tab-badges" aria-controls="panel" data-tab="badges" data-i18n="cz.tabBadges"></button>
+    <button role="tab" id="tab-games" aria-controls="panel" data-tab="games" data-i18n="cz.tabGames"></button>
+  </div>
+  <div id="panel" role="tabpanel" class="cz-panel"></div>
+</main>
+<script>
+if (!USER.loggedIn) location.replace(ROUTES.login);
+Shell({ back: ROUTES.profile, title: t('ep.title'), bottomNav: false });
+$('#epUser').value = userHandle().slice(1);
+
+const TABS = ['avatar', 'frames', 'badges', 'games'];
+let owned = new Set(), tab = 'avatar';
+const eqBadges = () => (USER.badgesEq = (USER.badgesEq || []).filter(id => owned.has(id)));
+const eqFrame = () => (USER.frameEq && owned.has(USER.frameEq) ? USER.frameEq : null);
+
+function renderHero() {
+  $('#czPreview').innerHTML = AvatarFrame(eqFrame());
+  $('#czName').textContent = USER.name;
+  $('#czHandle').textContent = userHandle();
+  const eq = eqBadges();
+  $('#czMedals').innerHTML = Array.from({ length: CUSTOMIZE.maxBadges }, (_, i) => eq[i] ? Medal(eq[i]) : `<span class="medal vacant" aria-hidden="true"></span>`).join('');
+}
+
+function renderPanel() {
+  const p = $('#panel');
+  p.setAttribute('aria-labelledby', 'tab-' + tab);
+  document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+
+  if (tab === 'avatar') {
+    p.innerHTML = `<p class="cz-note">${t('av.sub')}</p><div class="av-grid" role="radiogroup" aria-label="${t('ep.avatar')}">${AVATAR_IDS.map(id => {
+      const on = USER.avatar === id;
+      return `<button type="button" class="av-opt${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-av="${id}" aria-label="${esc(t('av.' + id))}">${Avatar(id)}<span class="tick">${ICON('check')}</span></button>`;
+    }).join('')}</div>`;
+  }
+
+  if (tab === 'frames') {
+    const tile = f => {
+      const has = owned.has(f.id), on = eqFrame() === f.id;
+      return `<button type="button" class="cz-tile${on ? ' on' : ''}${has ? '' : ' locked'}" data-frame="${f.id}" aria-pressed="${on}" ${has ? '' : 'aria-disabled="true"'}>
+        ${AvatarFrame(f.id, 'sm')}${has ? '' : `<i class="lockbadge">${ICON('lock')}</i>`}
+        <b>${t('frame.' + f.id)}</b><small>${has ? (on ? t('cz.equipped') : t('cz.equip')) : t('un.' + f.id)}</small></button>`;
+    };
+    const none = !eqFrame();
+    p.innerHTML = `<div class="cz-tiles">
+      <button type="button" class="cz-tile${none ? ' on' : ''}" data-frame="" aria-pressed="${none}"><div class="pf-av sm"><span class="pf-av-circle">${avatarInner()}</span></div>
+        <b>${t('cz.noFrame')}</b><small>${none ? t('cz.equipped') : t('cz.equip')}</small></button>
+      ${CUSTOMIZE.frames.map(tile).join('')}</div>`;
+  }
+
+  if (tab === 'badges') {
+    const eq = eqBadges();
+    p.innerHTML = `<p class="cz-note">${t('cz.badgesSub', { n: CUSTOMIZE.maxBadges })} <b>${eq.length}/${CUSTOMIZE.maxBadges}</b></p>
+      <div class="cz-tiles four">${CUSTOMIZE.badges.map(b => {
+        const has = owned.has(b.id), on = eq.includes(b.id);
+        return `<button type="button" class="cz-tile${on ? ' on' : ''}${has ? '' : ' locked'}" data-badge="${b.id}" aria-pressed="${on}" ${has ? '' : 'aria-disabled="true"'}>
+          ${Medal(b.id, !has)}<b>${t('badge.' + b.id)}</b><small>${has ? (on ? t('cz.equipped') : t('cz.equip')) : t('un.' + b.id)}</small></button>`;
+      }).join('')}</div>`;
+  }
+
+  if (tab === 'games') {
+    const pins = USER.pins || [];
+    p.innerHTML = `<p class="cz-note">${t('cz.pinsSub')} <b>${t('cz.pinsCount', { a: pins.length, b: CUSTOMIZE.maxPins })}</b></p>
+      <div class="cz-games">${GAMES.map(g => {
+        const on = pins.includes(g.id);
+        return `<button type="button" class="cz-game${on ? ' on' : ''}" data-pin="${g.id}" aria-pressed="${on}"><img src="${g.icon}" alt="" loading="lazy" width="258" height="161">
+          <span>${esc(g.name)}</span>${on ? `<i class="tick">${ICON('check')}</i>` : ''}</button>`;
+      }).join('')}</div>`;
+  }
+}
+const render = () => { renderHero(); renderPanel(); };
+const save = () => {
+  const a = document.activeElement, key = a && a.dataset && Object.entries(a.dataset).find(([k]) => ['frame', 'badge', 'pin', 'av'].includes(k));
+  saveUser(); render();
+  if (key) { const n = document.querySelector(`#panel [data-${key[0]}="${key[1]}"]`); if (n) n.focus(); }
+};
+
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { tab = tb.dataset.tab; return renderPanel(); }
+  const av = e.target.closest('[data-av]');
+  if (av) { USER.avatar = av.dataset.av; return save(); }
+  const f = e.target.closest('[data-frame]');
+  if (f) { const id = f.dataset.frame; if (id && !owned.has(id)) return toast(t('un.' + id)); USER.frameEq = id || null; return save(); }
+  const b = e.target.closest('[data-badge]');
+  if (b) {
+    const id = b.dataset.badge; if (!owned.has(id)) return toast(t('un.' + id));
+    const eq = eqBadges();
+    if (eq.includes(id)) USER.badgesEq = eq.filter(x => x !== id);
+    else if (eq.length >= CUSTOMIZE.maxBadges) return toast(t('cz.full', { n: CUSTOMIZE.maxBadges }));
+    else USER.badgesEq = [...eq, id];
+    return save();
+  }
+  const p = e.target.closest('[data-pin]');
+  if (p) {
+    const id = +p.dataset.pin, pins = USER.pins || [];
+    if (pins.includes(id)) USER.pins = pins.filter(x => x !== id);
+    else if (pins.length >= CUSTOMIZE.maxPins) return toast(t('cz.pinFull', { n: CUSTOMIZE.maxPins }));
+    else USER.pins = [...pins, id];
+    save();
+  }
+});
+$('#czTabs').addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+  tab = TABS[(TABS.indexOf(tab) + k + TABS.length) % TABS.length]; renderPanel(); $(`#tab-${tab}`).focus();
+});
+
+// Username: saved with its own button (checked before saving)
+$('#epForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#epUser').value.trim().toLowerCase(), U = CUSTOMIZE.username, err = $('#epErr');
+  const msg = v.length < U.min || v.length > U.max ? t('ep.errLen') : !/^[a-z0-9_]+$/.test(v) ? t('ep.errChars') : U.reserved.includes(v) ? t('ep.taken') : '';
+  err.textContent = msg; $('#epUser').setAttribute('aria-invalid', !!msg);
+  if (msg) return $('#epUser').focus();
+  USER.username = v; saveUser(); renderHero(); toast(t('ep.saved'));
+});
+
+ownedCosmetics().then(s => { owned = s; render(); });
+</script>
+</body>
+</html>

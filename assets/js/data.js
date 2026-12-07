@@ -13,10 +13,13 @@ const GAME_ICON = f => A('assets/upload/games_image/icon_' + f);
 // Demo session (prototype only; the real app gets this from the login session / API).
 // ?guest=1 shows the logged-out experience, ?guest=0 logs the demo player back in.
 const USER = (() => {
-  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, win: 12, lose: 7 };
+  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, win: 12, lose: 7, level: 28, avatar: 'fox',
+    // Demo: the player already owns all badges and two frames (Top 10 frame stays locked to show a locked item), so equipping can be tried right away.
+    unlocked: ['week_warrior', 'monthly_legend', 'champion', 'top10', 'gold_frame', 'champion_frame'],
+    frameEq: 'gold_frame', badgesEq: ['week_warrior', 'champion'], pins: [1, 2, 3] };
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('gz_demo_user')) || {}; } catch (e) {}
-  const u = { ...base, ...saved };
+  const u = { ...base, ...saved }; u.avatar = u.avatar || base.avatar;
   const g = new URLSearchParams(location.search).get('guest');
   if (g !== null) u.loggedIn = g !== '1';
   return u;
@@ -92,6 +95,9 @@ const gameById = id => GAMES.find(g => g.id === +id);
 const REWARD_BANNERS = {
   2: 'iphone-14-pro-max', 3: 'ipad-pro', 4: 'wuling-air-ev', 5: 'xiaomi-pad-5', 6: 'sony-tws', 7: 'nintendo-switch-2',
   8: 'dji-mavic-3', 9: 'apple-watch-8', 10: 'rog-strix-g15', 11: 'samsung-galaxy-a71', 17: 'playstation-5',
+  // newer banners are JPEG (the value includes the extension)
+  1: 'macbook-pro-2023.jpg', 13: 'data-1gb.jpg', 14: 'data-500mb.jpg', 15: 'data-100mb.jpg', 16: 'emoney-100k.jpg',
+  18: 'akg-y50.jpg', 19: 'apple-watch-4.jpg', 20: 'airtime-10.jpg',
 };
 
 // Rewards: [name, price, image file in /assets/upload/prize_icon/, tab]
@@ -111,7 +117,7 @@ const REWARDS = [
   ['Data Package 1 GB',1000,'6d2d0e0cc6b039609cc48bf1e1ac290c.jpg','balance'],
   ['Data Package 500 MB',500,'5c5871ffa829de8ebdcbe1c9f761e8a7.jpg','balance'],
   ['Data Package 100 MB',100,'d68cff8ec6868f3bf34be089c8e1ce8f.jpg','balance'],
-  ['DANA Rp. 100.000',1000,'ce6869242376d79f60186073d72b9199.jpg','balance'],
+  ['e-money Rp. 100.000',1000,'ce6869242376d79f60186073d72b9199.jpg','balance'],
   ['Sony PS5',25000,'24e2dbc1903c40f2af9a1d9781fd3937.jpg','gadget'],
   ['Bluetooth Headphone AKG',9500,'f117f910352a62667f8d409a21f8ed16.jpg','gadget'],
   ['Apple Watch 4',10000,'816d241213f8d61b1b1ae19e76ff2d7d.jpg','gadget'],
@@ -121,7 +127,7 @@ const REWARDS = [
   ['Airtime $5',50,'77a190a43522c8665209101dfe4e95f7.png','balance'],
   ['Airtime $2',25,'bb54ae74a0fc9797d42efd9fe852b3c8.png','balance'],
 ].map(([name, price, file, tab], i) => ({ id: i + 1, name, price, tab,
-  img: REWARD_BANNERS[i + 1] ? `assets/images/banners/${REWARD_BANNERS[i + 1]}.webp` : A('assets/upload/prize_icon/' + file) }));
+  img: REWARD_BANNERS[i + 1] ? `assets/images/banners/${REWARD_BANNERS[i + 1]}${REWARD_BANNERS[i + 1].includes('.') ? '' : '.webp'}` : A('assets/upload/prize_icon/' + file) }));
 
 // Competition winners (Winner tab)
 const WINNERS = [

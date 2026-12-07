@@ -14,7 +14,7 @@ const ROUTES = {
   leaders: 'leaderboard.html', games: c => `games.html?category=${encodeURIComponent(c)}`, allGames: 'games.html',
   game: id => `game-detail.html?id=${id}`, gameLeaderboard: id => `game-leaderboard.html?id=${id}`,
   search: 'search.html', notif: 'notification.html', login: 'login.html', profile: 'profile.html',
-  register: 'register.html', forgot: 'forgot-password.html',
+  register: 'register.html', forgot: 'forgot-password.html', editProfile: 'edit-profile.html',
 };
 
 /* ---------- Icons (inline SVG, replaces Font Awesome + Lottie) ---------- */
@@ -45,6 +45,7 @@ const ICON_PATHS = {
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   resume: '<path d="M8 5v14l11-7z"/>',
   filter: '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+  crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
   frame: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2 2.9-3 5-3s3.8 1 5 3"/>',
   ticket: '<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v1h18v-1a2 2 0 0 1 0-4 2 2 0 0 1 0-4V7H3z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
 };
@@ -78,7 +79,7 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
       ${LangSwitch()}
       ${USER.loggedIn
         ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${PT()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
-           <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span>${esc(initials)}</span></a>`
+           <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span${USER.avatar && window.Avatar ? ' class="has-av"' : ''}>${USER.avatar && window.Avatar ? Avatar(USER.avatar) : esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>
   </div></header>`;

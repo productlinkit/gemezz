@@ -10,38 +10,61 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/avatars.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/config/daily-reward.config.js"></script>
 <script src="assets/js/api/daily-reward.js"></script>
+<script src="assets/js/config/customize.config.js"></script>
 </head>
 <body>
 <main class="wrap">
-  <section class="card pf-hero"><span class="avatar-btn" id="pfAvatar"><span id="pfInit"></span></span>
-    <div><h1 id="pfName" style="font-size:18px"></h1><div class="points" id="pfPoints"></div></div></section>
+  <section class="pf-top">
+    <div id="pfAvatarBox"></div>
+    <h1 id="pfName"></h1>
+    <p class="handle" id="pfHandle"></p>
+    <p class="lvl"><span class="lvl-pill" id="pfLevel"></span><span data-i18n="pf.rank"></span></p>
+    <div class="points" id="pfPoints"></div>
+    <div class="pf-actions">
+      <a href="edit-profile.html" class="btn-gold lg" data-i18n="pf.edit"></a>
+    </div>
+  </section>
   <div class="pf-stats">
     <div><b id="pfStreak">…</b><small data-i18n="pf.streak"></small></div>
     <div><b id="pfWin"></b><small data-i18n="pf.win"></small></div>
     <div><b id="pfLose"></b><small data-i18n="pf.lose"></small></div>
   </div>
   <div class="sec-head"><h2 class="sec-title" data-i18n="pf.badges"></h2></div>
-  <div class="badges" id="pfBadges"><p class="dr-caption" data-i18n="pf.noBadges"></p></div>
+  <div class="slots" id="pfBadges"></div>
+  <div class="sec-head"><h2 class="sec-title" data-i18n="pf.pins"></h2></div>
+  <div class="pins" id="pfPins"></div>
   <div class="sec-head"></div>
   <ul class="card pf-list" id="pfList"></ul>
 </main>
 <script>
 if (!USER.loggedIn) location.replace(ROUTES.login);
 Shell({ nav: 'profile' });
-$('#pfInit').textContent = USER.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+$('#pfAvatarBox').innerHTML = AvatarFrame(null);
 $('#pfName').textContent = USER.name;
+$('#pfHandle').textContent = userHandle();
+$('#pfLevel').textContent = t('pf.level', { n: USER.level });
 $('#pfPoints').innerHTML = PT() + fmt(USER.point);
 $('#pfWin').textContent = USER.win; $('#pfLose').textContent = USER.lose;
-DailyRewardAPI.status().then(s => {
+
+// Pinned games (set in Customize)
+const pins = (USER.pins || []).map(gameById).filter(Boolean);
+$('#pfPins').innerHTML = pins.length
+  ? pins.map(g => `<a href="${ROUTES.game(g.id)}" class="pin"><img src="${g.icon}" alt="" loading="lazy" width="258" height="161"><span>${esc(g.name)}</span></a>`).join('')
+  : `<a href="edit-profile.html" class="pin-empty">${t('pf.noPins')}</a>`;
+
+// Streak, plus the frame and badges the player chose to show (only items they still own)
+Promise.all([DailyRewardAPI.status().catch(() => ({ currentStreak: 0 })), ownedCosmetics()]).then(([s, owned]) => {
   $('#pfStreak').textContent = t('pf.days', { n: s.currentStreak });
-  if (s.frames.length) $('#pfAvatar').classList.add('framed');
-  const items = [...s.badges.map(b => `<span class="badge">${ICON('medal')}${t('badge.' + b)}</span>`),
-                 ...s.frames.map(f => `<span class="badge frame">${ICON('frame')}${t('frame.' + f)}</span>`)];
-  if (items.length) $('#pfBadges').innerHTML = items.join('');
-}).catch(() => {});
+  $('#pfAvatarBox').innerHTML = AvatarFrame(USER.frameEq && owned.has(USER.frameEq) ? USER.frameEq : null);
+  const eq = (USER.badgesEq || []).filter(id => owned.has(id)).slice(0, CUSTOMIZE.maxBadges);
+  $('#pfBadges').innerHTML = Array.from({ length: CUSTOMIZE.maxBadges }, (_, i) => eq[i]
+    ? `<div class="slot filled">${Medal(eq[i])}<small>${t('badge.' + eq[i])}</small></div>`
+    : `<a href="edit-profile.html" class="slot" aria-label="${t('pf.slotAdd')}"><small>${t('cz.empty')}</small></a>`).join('');
+});
 const row = (ic, label, attrs, end = ICON('next')) => `<li><${attrs.startsWith('href') ? 'a' : 'button'} ${attrs}>${ICON(ic)}${label}<span class="end">${end}</span></${attrs.startsWith('href') ? 'a' : 'button'}></li>`;
 $('#pfList').innerHTML = [
   row('gift', t('pf.rewards'), `href="${ROUTES.reward}"`),

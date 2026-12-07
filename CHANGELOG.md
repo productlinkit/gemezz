@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07: Profile: one Edit profile page (avatar, frames, badges, pinned games)
+
+- Edit Profile and Customize are merged into one page, `edit-profile.html` (the separate `avatar.html` and `customize.html` are gone). Profile has a single "Edit profile" button. The page has a live preview, the username, and four tabs: Avatar, Frames, Badges, Games. Everything except the username saves on tap. Username is 3 to 16 letters, numbers or underscores (`CUSTOMIZE.username`).
+- Select an avatar (`avatar.html`): 20 animal avatars (`assets/js/avatars.js`, inline SVG), library only, no photo upload. Shown on Profile and in the header.
+- Customize (`customize.html`) is how your profile looks: frames and decorations, 3 badge slots, and up to 3 pinned favorite games. Frames and badges must be unlocked first (streak, winning a competition, Top 10); locked items show how to unlock them. What can be unlocked is in `assets/js/config/customize.config.js`.
+- This replaces the old rule that badges and frames were view-only. Profile now shows the equipped frame, the 3 badge slots and the pinned games.
+- Demo flags: `?unlock=all` unlocks every frame and badge, `?unlock=none` resets them.
+- Frames are now the artwork supplied by design (gold crown, champion trophy, Top 10), in `assets/images/frames/`. Each is fitted to the avatar from the measured size of its hole (`CUSTOMIZE.frames`).
+- Not built (backend): unlock checks for "win a competition" and "Top 10" (demo uses `USER.unlocked`), username uniqueness, saving to the server. Layout: page width 393 px, wider spacing.
+
 ## 2026-12-06 (night): U9 priority revisions (points 1, 3, 4)
 
 From the MoM of 2 Dec 2026 and U9's "GeMeZZ Portal Requirements" (slides 5, 7, 8).
