@@ -105,7 +105,7 @@ const REWARD_BANNERS = {
   2: 'iphone-14-pro-max', 3: 'ipad-pro', 4: 'wuling-air-ev', 5: 'xiaomi-pad-5', 6: 'sony-tws', 7: 'nintendo-switch-2',
   8: 'dji-mavic-3', 9: 'apple-watch-8', 10: 'rog-strix-g15', 11: 'samsung-galaxy-a71', 17: 'playstation-5',
   // newer banners are JPEG (the value includes the extension)
-  1: 'macbook-pro-2023.jpg', 13: 'data-1gb.jpg', 14: 'data-500mb.jpg', 15: 'data-100mb.jpg', 16: 'emoney-100k.jpg',
+  1: 'macbook-pro-2023.jpg', 13: 'data-1gb.jpg', 14: 'data-500mb.jpg', 15: 'data-100mb.jpg', 12: 'akg-y50.jpg', 22: 'emoney-100k.jpg',
   18: 'akg-y50.jpg', 19: 'apple-watch-4.jpg', 20: 'airtime-10.jpg',
   21: 'gopay-100k.jpg', 23: 'airtime-5.jpg', 24: 'airtime-2.jpg',
 };
@@ -127,7 +127,7 @@ const REWARDS = [
   ['Data Package 1 GB',1000,'6d2d0e0cc6b039609cc48bf1e1ac290c.jpg','balance'],
   ['Data Package 500 MB',500,'5c5871ffa829de8ebdcbe1c9f761e8a7.jpg','balance'],
   ['Data Package 100 MB',100,'d68cff8ec6868f3bf34be089c8e1ce8f.jpg','balance'],
-  ['e-money Rp. 100.000',1000,'ce6869242376d79f60186073d72b9199.jpg','balance'],
+  ['DANA Rp. 100.000',1000,'ce6869242376d79f60186073d72b9199.jpg','balance'],
   ['Sony PS5',25000,'24e2dbc1903c40f2af9a1d9781fd3937.jpg','gadget'],
   ['Bluetooth Headphone AKG',9500,'f117f910352a62667f8d409a21f8ed16.jpg','gadget'],
   ['Apple Watch 4',10000,'816d241213f8d61b1b1ae19e76ff2d7d.jpg','gadget'],
