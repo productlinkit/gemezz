@@ -3,13 +3,12 @@
    Replace with API calls when wiring to the backend.
    ========================================================= */
 
-// Images from demo.gemezz.mobi, mirrored locally under /assets with the same paths.
-// PNG/JPG/GIF were re-encoded as resized (animated) WebP.
-const ASSET_BASE = './';
-const A = p => ASSET_BASE + p.replace(/^\//, '').replace(/\.(png|jpe?g|gif)$/, '.webp');
+// Where images come from: the live demo server.
+// Set to './' (or '/') once the original /assets folder is copied next to these files.
+const ASSET_BASE = 'https://demo.gemezz.mobi/';
+const A = p => ASSET_BASE + p.replace(/^\//, '');
 const IMG = p => A('assets/web_frontend/images/' + p);
-// Game icons are mirrored locally as 480px WebP (originals were up to 400 KB each)
-const GAME_ICON = f => 'assets/images/games/icon_' + f.replace(/\.\w+$/, '.webp');
+const GAME_ICON = f => A('assets/upload/games_image/icon_' + f);
 
 // Demo session (prototype only; the real app gets this from the login session / API).
 // ?guest=1 shows the logged-out experience, ?guest=0 logs the demo player back in.
@@ -28,20 +27,20 @@ const USER = (() => {
 const saveUser = () => { try { localStorage.setItem('gz_demo_user', JSON.stringify(USER)); } catch (e) {} };
 saveUser();
 
-// Home Rewards slideshow. Name and ticket price are baked into the 1280x720 image in English,
-// so the alt text repeats them. rewardId links to the closest item in REWARDS (null = rewards list).
+// Home Rewards slideshow. kind: 'win' = Special Competition prize, 'exchange' = swap Points for it.
+// rewardId links to reward-detail.html (see REWARDS below); the banner text is baked into the image in English.
 const HOME_REWARDS = [
-  ['smartphone', 'Smartphone', 25000, 11],
-  ['game-console', 'Game Console', 20000, 17],
-  ['smart-tv-42', '42-inch Smart TV', 10000, null],
-  ['handheld-console', 'Handheld Game Console', 15000, 7],
-  ['foldable-smartphone', 'Foldable Smartphone', 30000, 2],
-  ['gaming-laptop', 'Gaming Laptop', 200000, 10],
-  ['premium-smartphone', 'Premium Smartphone', 220000, 2],
-  ['premium-laptop', 'Premium Laptop', 250000, 1],
-  ['next-gen-console', 'Next-Gen Game Console', 150000, 17],
-  ['flagship-smartphone', 'Flagship Smartphone', 175000, 2],
-].map(([file, name, tickets, rewardId]) => ({ img: `assets/images/banners/reward-${file}.webp`, name, tickets, rewardId }));
+  ['playstation-5', 'PlayStation 5', 'win', 17],
+  ['samsung-galaxy-a71', 'Samsung Galaxy A71', 'exchange', 11],
+  ['rog-strix-g15', 'ROG Strix G15', 'exchange', 10],
+  ['apple-watch-8', 'Apple Watch Series 8', 'exchange', 9],
+  ['dji-mavic-3', 'DJI Mavic 3', 'exchange', 8],
+  ['nintendo-switch-2', 'Nintendo Switch Gen 2', 'exchange', 7],
+  ['sony-tws', 'TWS Sony', 'exchange', 6],
+  ['xiaomi-pad-5', 'Xiaomi Pad 5', 'exchange', 5],
+  ['wuling-air-ev', 'Wuling Air ev', 'win', 4],
+  ['ipad-pro', 'iPad Pro', 'win', 3],
+].map(([file, name, kind, rewardId]) => ({ img: `assets/images/banners/${file}.webp`, name, kind, rewardId }));
 
 // Demo: what each top player has equipped (the backend sends avatar, frameEq and badgesEq per player)
 const LEADER_LOOKS = [

@@ -75,19 +75,19 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
   <header class="header"><div class="wrap">
     ${back !== null
       ? `<a href="${back}" class="icon-btn" aria-label="${t('common.back')}" onclick="if(history.length>1&&document.referrer){history.back();return false}">${ICON('back')}</a><h1 class="head-title">${esc(title)}</h1>`
-      : `<a href="${ROUTES.home}" class="logo"><picture><source srcset="assets/images/logo-gemezz-header.png" media="(prefers-reduced-motion: reduce)"><img src="assets/images/logo-gemezz-header.gif" alt="Gemezz" width="81" height="30"></picture></a>`}
+      : `<a href="${ROUTES.home}" class="logo"><picture><source srcset="assets/images/logo-gemezz-header.png" media="(prefers-reduced-motion: reduce)"><img src="assets/images/logo-gemezz-header.gif" alt="Gemezz" width="66" height="30"></picture></a>`}
     <div class="head-right">
       ${LangSwitch()}
       ${USER.loggedIn
-        ? `<a href="${ROUTES.profile}" class="points-pill">${PT()}<b id="hdrPoints">${fmt(USER.point)}</b><span class="sr-only"> ${t('common.points')}</span></a>
-           <a href="${ROUTES.profile}" class="avatar-btn"><span${USER.avatar && window.Avatar ? ' class="has-av"' : ''}>${USER.avatar && window.Avatar ? Avatar(USER.avatar) : esc(initials)}</span><span class="sr-only"> ${t('nav.profile')}</span></a>`
+        ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${PT()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
+           <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span${USER.avatar && window.Avatar ? ' class="has-av"' : ''}>${USER.avatar && window.Avatar ? Avatar(USER.avatar) : esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>
   </div></header>`;
   document.body.insertAdjacentHTML('afterbegin', top);
   // the animated logo plays for 5 s, then the still version takes over (WCAG 2.2.2)
   const logo = document.querySelector('.header .logo img');
-  if (logo) setTimeout(() => { logo.src = 'assets/images/logo-gemezz-header.png'; logo.width = 81; logo.height = 30; }, 5000);
+  if (logo) setTimeout(() => { logo.src = 'assets/images/logo-gemezz-header.png'; logo.width = 66; logo.height = 30; }, 5000);
 
   if (bottomNav) document.body.insertAdjacentHTML('beforeend', BottomNav(nav));
   else document.body.classList.add('no-nav');
@@ -306,13 +306,13 @@ const LeaderAvatar = (l, cls = '') => l.avatar && window.AvatarFrame
 
 const LeaderRow = (l, i) => `
   <li class="${i < 3 ? 'top' + (i + 1) : ''}"><span class="pos">${i + 1}</span>${LeaderAvatar(l)}
-  <div class="lb-name"><h2>${esc(l.name)}</h2>${LeaderBadges(l) || `<small>${t('lb.subscribed')}</small>`}</div>
+  <div class="lb-name"><h3>${esc(l.name)}</h3>${LeaderBadges(l) || `<small>${t('lb.subscribed')}</small>`}</div>
   <span class="lb-point">${PT('sm')}${fmt(l.point)}</span></li>`;
 
 const RewardCard = r => `
   <article class="reward-item">
     <a href="${ROUTES.rewardDetail(r.id)}"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy"></a>
-    <div class="body"><div><h2>${esc(r.name)}</h2><div class="price">${PT('sm')}${fmt(r.price)}</div></div>
+    <div class="body"><div><h3>${esc(r.name)}</h3><div class="price">${PT('sm')}${fmt(r.price)}</div></div>
     <a href="${ROUTES.rewardDetail(r.id)}" class="btn-gold xs">${t('rw.redeem')}</a></div>
   </article>`;
 

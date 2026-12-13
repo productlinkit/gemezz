@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c14">
 <title>Games - Gemezz</title>
-<meta name="description" content="Browse every Gemezz game by category: puzzle, arcade, racing, sport, PVP and more.">
-<link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
@@ -20,14 +17,12 @@
 </head>
 <body>
 <main class="wrap">
-  <h1 class="sr-only" data-i18n="nav.games"></h1>
   <div class="search-bar"><a href="search.html" class="search-box fake"><span data-i18n="s.placeholder"></span><span id="sIc"></span></a></div>
   <button class="random-btn" id="randomBtn">
     <span class="rb-copy"><b data-i18n="home.random"></b><small data-i18n="home.randomSub"></small></span>
     <span class="reel" aria-hidden="true"></span>
   </button>
   <div class="cat-slider" id="catSlider" style="margin-top:8px"></div>
-  <h2 class="sr-only" data-i18n="home.allGames"></h2>
   <div class="game-grid" id="gameGrid"></div>
   <button class="load-more" id="more" data-i18n="common.loadMore"></button>
 </main>

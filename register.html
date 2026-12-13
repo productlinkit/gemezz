@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c14">
 <title>Sign up - Gemezz</title>
-<meta name="description" content="Create a Gemezz account and pick a package to start playing.">
-<link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
@@ -17,11 +14,11 @@
 <script src="assets/js/app.js"></script>
 </head>
 <body class="auth">
-<header class="auth-top">
+<div class="auth-top">
   <div style="display:flex;justify-content:flex-end;margin:-16px 0 0"><div id="langSlot"></div></div>
   <a href="index.html"><img class="logo-w" src="assets/images/logo-gemezz.png" alt="Gemezz" width="158" height="72"></a>
-  <div class="auth-collage"><img src="assets/web_frontend/images/bg-login.webp" alt=""><p data-i18n="auth.tagline"></p></div>
-</header>
+  <div class="auth-collage"><img src="https://demo.gemezz.mobi/assets/web_frontend/images/bg-login.png" alt=""><p data-i18n="auth.tagline"></p></div>
+</div>
 <main class="wrap"><form class="card auth-card">
   <h1 style="font-size:20px;margin-bottom:16px" data-i18n="auth.signUp"></h1>
   <label class="f-label" for="f-email" data-i18n="auth.email"></label>
@@ -34,7 +31,7 @@
   <input id="f-password" class="field" type="password" autocomplete="new-password">
   <label class="f-label" for="f-retype" data-i18n="auth.retype"></label>
   <input id="f-retype" class="field" type="password" autocomplete="new-password">
-  <h2 class="pkg-title" data-i18n="auth.package"></h2>
+  <p class="pkg-title" data-i18n="auth.package"></p>
   <label class="pkg"><input type="radio" name="pkg" checked><small data-i18n="auth.pkgBasic"></small><b data-i18n="auth.freeTrial"></b><span data-i18n="auth.freeTrialSub"></span></label>
   <label class="pkg"><input type="radio" name="pkg"><small data-i18n="auth.pkgBusiness"></small><b>IDR 1.000/Day</b><span data-i18n="auth.daily"></span></label>
   <label class="pkg"><input type="radio" name="pkg"><small data-i18n="auth.pkgEnterprise"></small><b>IDR 7.000/Week</b><span data-i18n="auth.weekly"></span></label>

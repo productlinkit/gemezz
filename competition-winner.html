@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c14">
 <title>Winner - Gemezz</title>
-<meta name="description" content="Winners of past Gemezz tournaments.">
-<link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
@@ -17,10 +14,10 @@
 <script src="assets/js/app.js"></script>
 </head>
 <body>
-<nav class="comp-head" aria-labelledby="compTitle"><h1 class="sr-only" id="compTitle" data-i18n="comp.winner"></h1><div class="wrap">
+<div class="comp-head"><div class="wrap">
   <div class="seg"><a href="competition.html" data-i18n="comp.competition"></a><a href="competition-winner.html" class="active" data-i18n="comp.winner"></a></div>
   <div class="tabs" id="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="Daily" data-i18n="period.Daily"></button><button role="tab" aria-selected="false" data-t="Weekly" data-i18n="period.Weekly"></button><button role="tab" aria-selected="false" data-t="Monthly" data-i18n="period.Monthly"></button></div>
-</div></nav>
+</div></div>
 <main class="wrap">
   <div class="filter-row">
     <label class="date"><input type="date" data-i18n-aria="comp.startDate"></label>
@@ -36,13 +33,13 @@ function render(period) {
   const items = WINNERS.filter(w => w.period === period);
   $('#list').innerHTML = items.length ? items.map(w => `
     <article class="card winner-card">
-      <div class="winner-top"><img src="${w.img}" alt=""><div><h2>${esc(w.game)}</h2><p>${t('comp.date', { d: w.date })}</p><span class="tag">${t('period.' + w.period)}</span></div></div>
+      <div class="winner-top"><img src="${w.img}" alt=""><div><h3>${esc(w.game)}</h3><p>${t('comp.date', { d: w.date })}</p><span class="tag">${t('period.' + w.period)}</span></div></div>
       <div class="podium">${w.podium.map(([name, pts, r]) => `
         <div class="p"><div class="prize-pts">${PT('xl')}<b>${t('common.pts', { n: pts })}</b></div><img class="flag" src="${IMG('winner-' + r + '.png')}" alt="${r}">
           <div class="who"><img src="${IMG('img_people_0' + r + '.png')}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(name)}</b></div></div>
         </div>`).join('')}</div>
     </article>`).join('')
-  : `<div class="empty"><img src="assets/web_frontend/images/icon-no-competition.webp" alt="">${t('comp.winnerNotFound')}</div>`;
+  : `<div class="empty"><img src="https://gamejoy.mobi/assets/web_frontend/images/icon-no-competition.png" alt="">${t('comp.winnerNotFound')}</div>`;
 }
 bindTabs($('#tabs'), render);
 render('Daily');
