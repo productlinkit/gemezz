@@ -30,7 +30,7 @@ Shell({ nav: 'leaderboard' });
 const slot = (l, i) => `<div class="pd pd${i + 1}">
   ${i === 0 ? `<span class="pd-crown" aria-hidden="true">${ICON('crown')}</span>` : ''}
   ${LeaderAvatar(l, 'pd-av')}
-  <h3>${esc(l.name)}</h3>
+  <h2>${esc(l.name)}</h2>
   <span class="lb-point">${PT('sm')}${fmt(l.point)}</span>
   ${LeaderBadges(l)}
   <div class="base" aria-label="${t('lb.rank', { n: i + 1 })}"><b>${i + 1}</b></div></div>`;
