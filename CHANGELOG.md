@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-12: Lighthouse scores and new reward banners
+
+Lighthouse (mobile) on Home, Games, Game detail, Competition, Leaderboard, Rewards, Profile and Sign in: Accessibility 100 everywhere, Performance 94 to 99 (Home was 73, Rewards 77 at one point).
+- Images: every image now comes from this repo instead of demo.gemezz.mobi and gamejoy.mobi. The 104 game icons are 480 px WebP in `assets/images/games/` (8.8 MB down to 1.3 MB). Intro, login background, avatars, category icons, prize icons, winner flags and screenshots keep their original paths under `assets/upload/` and `assets/web_frontend/` as resized WebP (4.6 MB down to 0.8 MB); `A()` in `assets/js/data.js` swaps the extension. The animated MacBook prize GIF is an animated WebP.
+- Google Fonts no longer blocks the first paint (stylesheet preloaded, then applied).
+- SEO: every page has a meta description and a favicon (`assets/images/favicon.png`). `robots.txt` added.
+- Accessibility: header points and avatar links include their visible text in the accessible name; landmarks for the auth header and the competition and reward tabs; an h1 on Games, Competition and Winner; card titles are h2 so heading levels don't skip; "Select package" is a real heading; the modal no longer fades in from transparent (the "Later" button failed contrast mid-fade); "See more" on Game detail names the leaderboard for screen readers.
+- Rewards slideshow on Home: 10 new 16:9 banners (Smartphone, Game Console, 42-inch Smart TV, Handheld Game Console, Foldable Smartphone, Gaming Laptop, Premium Smartphone, Premium Laptop, Next-Gen Game Console, Flagship Smartphone), 1280×720 WebP in `assets/images/banners/reward-*.webp`. Each links to the closest existing reward; the TV opens the Rewards list. The reward data itself (names, point prices) is unchanged [TO CONFIRM].
+
 ## 2026-12-07: Profile: one Edit profile page (avatar, frames, badges, pinned games)
 
 - Edit Profile and Customize are merged into one page, `edit-profile.html` (the separate `avatar.html` and `customize.html` are gone). Profile has a single "Edit profile" button. The page has a live preview, the username, and four tabs: Avatar, Frames, Badges, Games. Everything except the username saves on tap. Username is 3 to 16 letters, numbers or underscores (`CUSTOMIZE.username`).
@@ -22,6 +31,7 @@ From the MoM of 2 Dec 2026 and U9's "GeMeZZ Portal Requirements" (slides 5, 7, 8
 - Tournaments: entry fees are in tickets (`entryTickets`). A new live "Puzzle Daily Challenge" costs 1 ticket. Home shows up to 3 tournament cards (live first, then upcoming) in a swipeable row, each with its own countdown.
 - Countdowns use Days : Hrs : Min : Sec on every page (shared `Countdown()` and `startCountdowns()`); the daily reward's inline timer leaves out Days while it is 0.
 - Dates use translated month names in Myanmar ("ဒီဇင်ဘာ 6"), since browsers have none.
+- Header logo: the new animated Gemezz GIF (gold shine sweeping across the letters), cropped and scaled to 168×62 for sharp display at 30 px high (27 KB). It plays for 5 s, then the still `logo-gemezz-header.png` (its last frame) takes over; reduced motion shows the still one from the start.
 - Not built: tickets as a daily reward (waiting for Rizal), and taking a ticket when a player joins a paid tournament (backend).
 - Checked at 375 px in English and Myanmar: no horizontal scroll, no console errors on Home, Games, Competition and Profile, axe-core WCAG 2.1 AA clean, 25/25 U9 checks.
 

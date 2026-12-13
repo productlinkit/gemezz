@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c14">
 <title>Rewards - Gemezz</title>
+<meta name="description" content="Exchange your Gemezz points for gadgets, data packages and e-wallet balance.">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
@@ -14,9 +17,9 @@
 <script src="assets/js/app.js"></script>
 </head>
 <body>
-<div class="rew-tabs"><div class="wrap" id="tabs" role="tablist">
+<nav class="rew-tabs" aria-label="Reward"><div class="wrap" id="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-t="all" data-i18n="common.all"></button><button role="tab" aria-selected="false" data-t="balance" data-i18n="rw.balance"></button><button role="tab" aria-selected="false" data-t="gadget" data-i18n="rw.gadget"></button><button role="tab" aria-selected="false" data-t="special" data-i18n="rw.special"></button>
-</div></div>
+</div></nav>
 <main class="wrap"><div class="reward-grid" id="grid"></div></main>
 <script>
 Shell({ back: 'profile.html', title: t('rw.title'), nav: 'profile' });
