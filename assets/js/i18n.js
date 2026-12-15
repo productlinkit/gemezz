@@ -10,7 +10,7 @@ const I18N = {
   en: {
     'lang.name': 'English', 'lang.switch': 'မြန်မာ',
     'nav.home': 'Home', 'nav.competition': 'Competition', 'nav.games': 'Games', 'nav.leaderboard': 'Leaderboard', 'nav.profile': 'Profile',
-    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.pauseSlides': 'Pause slideshow', 'common.playSlides': 'Play slideshow', 'common.pts': '{n} pts', 'common.pts.one': '{n} pt',
+    'common.play': 'Play', 'common.seeMore': 'See more', 'common.seeAll': 'See all', 'common.points': 'Points', 'common.tickets': 'Tickets', 'common.pauseSlides': 'Pause slideshow', 'common.playSlides': 'Play slideshow', 'common.pts': '{n} pts', 'common.pts.one': '{n} pt',
     'common.close': 'Close', 'common.retry': 'Retry', 'common.back': 'Back', 'common.search': 'Search', 'common.loadMore': 'Load more',
     'common.notifications': 'Notifications', 'common.all': 'All', 'common.range': '{a} to {b}',
     'units.d': 'Days', 'units.h': 'Hrs', 'units.m': 'Min', 'units.s': 'Sec',
@@ -97,7 +97,7 @@ const I18N = {
   my: {
     'lang.name': 'မြန်မာ', 'lang.switch': 'EN',
     'nav.home': 'ပင်မ', 'nav.competition': 'ပြိုင်ပွဲ', 'nav.games': 'ဂိမ်းများ', 'nav.leaderboard': 'အဆင့်ဇယား', 'nav.profile': 'ပရိုဖိုင်',
-    'common.play': 'ကစားမည်', 'common.seeMore': 'ထပ်ကြည့်ရန်', 'common.seeAll': 'အားလုံးကြည့်ရန်', 'common.points': 'ပွိုင့်', 'common.pauseSlides': 'ဆလိုက်ရှိုး ခဏရပ်မည်', 'common.playSlides': 'ဆလိုက်ရှိုး ဆက်ပြမည်', 'common.pts': '{n} ပွိုင့်',
+    'common.play': 'ကစားမည်', 'common.seeMore': 'ထပ်ကြည့်ရန်', 'common.seeAll': 'အားလုံးကြည့်ရန်', 'common.points': 'ပွိုင့်', 'common.tickets': 'လက်မှတ်', 'common.pauseSlides': 'ဆလိုက်ရှိုး ခဏရပ်မည်', 'common.playSlides': 'ဆလိုက်ရှိုး ဆက်ပြမည်', 'common.pts': '{n} ပွိုင့်',
     'common.close': 'ပိတ်မည်', 'common.retry': 'ထပ်ကြိုးစားမည်', 'common.back': 'နောက်သို့', 'common.search': 'ရှာဖွေရန်', 'common.loadMore': 'ထပ်ပြရန်',
     'common.notifications': 'အသိပေးချက်များ', 'common.all': 'အားလုံး', 'common.range': '{a} မှ {b} အထိ',
     'units.d': 'ရက်', 'units.h': 'နာရီ', 'units.m': 'မိနစ်', 'units.s': 'စက္ကန့်',

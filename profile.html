@@ -47,7 +47,8 @@ $('#pfAvatarBox').innerHTML = AvatarFrame(null);
 $('#pfName').textContent = USER.name;
 $('#pfHandle').textContent = userHandle();
 $('#pfLevel').textContent = t('pf.level', { n: USER.level });
-$('#pfPoints').innerHTML = PT() + fmt(USER.point);
+$('#pfPoints').innerHTML = `<span class="pf-bal">${PT()}<b>${fmt(USER.point)}</b><small>${t('common.points')}</small></span>`
+  + `<span class="pf-bal">${ICON('ticket', 'tk')}<b>${fmt(USER.tickets || 0)}</b><small>${t('common.tickets')}</small></span>`;
 $('#pfWin').textContent = USER.win; $('#pfLose').textContent = USER.lose;
 
 // Pinned games (set in Customize)

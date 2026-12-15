@@ -63,7 +63,7 @@ document.addEventListener('click', e => {
 });
 
 // Competition entry fee in Gemezz tickets. 0 = free. [TO CONFIRM: fee amount]
-const EntryFee = c => `<span class="fee">${t('comp.fee')}: <b>${c.entryTickets ? ICON('ticket') + t('comp.tickets', { n: c.entryTickets }) : t('comp.free')}</b></span>`;
+const EntryFee = c => `<span class="fee">${t('comp.fee')}: <b>${c.entryTickets ? ICON('ticket', 'tk') + t('comp.tickets', { n: c.entryTickets }) : t('comp.free')}</b></span>`;
 
 // "My rank #4" on tournament cards; nothing for guests or players without a score yet
 const MyRank = c => USER.loggedIn && c.myRank ? `<span class="rank-pill">${ICON('podium')}${t('comp.myRank', { n: c.myRank })}</span>` : '';
@@ -79,7 +79,7 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
     <div class="head-right">
       ${LangSwitch()}
       ${USER.loggedIn
-        ? `<a href="${ROUTES.profile}" class="points-pill" aria-label="${t('common.points')}">${PT()}<b id="hdrPoints">${fmt(USER.point)}</b></a>
+        ? `<a href="${ROUTES.profile}" class="points-pill">${PT()}<span class="sr-only">${t('common.points')}</span><b id="hdrPoints">${fmt(USER.point)}</b><span class="pill-sep" aria-hidden="true"></span>${ICON('ticket', 'tk')}<span class="sr-only">${t('common.tickets')}</span><b id="hdrTickets">${fmt(USER.tickets || 0)}</b></a>
            <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span${USER.avatar && window.Avatar ? ' class="has-av"' : ''}>${USER.avatar && window.Avatar ? Avatar(USER.avatar) : esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>

@@ -12,8 +12,9 @@ const GAME_ICON = f => A('assets/upload/games_image/icon_' + f);
 
 // Demo session (prototype only; the real app gets this from the login session / API).
 // ?guest=1 shows the logged-out experience, ?guest=0 logs the demo player back in.
+// USER.point = Points (daily reward, leaderboard, rewards); USER.tickets = tickets for competition entry fees (demo balance)
 const USER = (() => {
-  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, win: 12, lose: 7, level: 28, avatar: 'fox',
+  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, tickets: 3, win: 12, lose: 7, level: 28, avatar: 'fox',
     // Demo: the player already owns all badges and two frames (Top 10 frame stays locked to show a locked item), so equipping can be tried right away.
     unlocked: ['week_warrior', 'monthly_legend', 'champion', 'top10', 'gold_frame', 'champion_frame'],
     frameEq: 'gold_frame', badgesEq: ['week_warrior', 'champion'], pins: [1, 2, 3] };

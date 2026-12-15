@@ -5,6 +5,8 @@
 - Points used a gold ticket icon, the same shape as the competition ticket (entry fee), so the two were easy to mix up. Points are now a gold star (`PT()` in `assets/js/app.js`), still no coin. This covers the header balance, daily reward, claim pop-up, rules table, leaderboard, winners podium, reward prices and profile.
 - Tickets keep the ticket icon (`ICON('ticket')`), used for competition entry fees.
 - The points burst after claiming flies as small stars instead of small tickets.
+- Tickets now have their own colour (teal, `--ticket`) and a balance: the header shows Points and Tickets side by side, and Profile shows both with labels. Demo balance: `USER.tickets: 3` in `assets/js/data.js`. Entry fees use the teal ticket too.
+- Not built (backend): earning and spending tickets. Play still does not take a ticket for a paid competition.
 
 ## 2026-12-07: Profile: one Edit profile page (avatar, frames, badges, pinned games)
 

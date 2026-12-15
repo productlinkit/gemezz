@@ -18,6 +18,7 @@
   --gold:#ffc83d;
   --gold-lo:#c98f00;
   --gold-ink:#2a1b00;
+  --ticket:#4fd8c4;        /* tickets are teal, Points are gold: never the same colour or shape */
   --blue:#4d94ff;
   --blue-lo:#2a63c9;
   --live:#d62839;          /* white text on it: 4.97:1 */
@@ -97,6 +98,12 @@ html[lang="my"] .btn-gold{font-family:var(--font)}
 .points-pill{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:var(--radius);background:var(--surface)}
 .points-pill b{font-family:var(--display);font-size:15px;font-variant-numeric:tabular-nums}
 .points-pill .pt{width:20px;height:20px}
+.points-pill .ic.tk{width:20px;height:20px;color:var(--ticket)}
+.points-pill .pill-sep{width:1px;height:18px;margin:0 3px;background:var(--line-2)}
+.pf-top .points{gap:20px}
+.pf-bal{display:inline-flex;align-items:center;gap:6px}
+.pf-bal .ic.tk{width:22px;height:22px;color:var(--ticket)}
+.pf-bal small{font-family:var(--font);font-weight:400;font-size:13px;color:var(--muted)}
 .points-pill.bump .pt{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.35)}}
 .avatar-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
@@ -597,8 +604,9 @@ html[lang="my"] .poster-info b{font-family:var(--font);font-size:15px}
 .dr-rule{display:flex;gap:6px;align-items:flex-start;margin:10px 0 12px;font-size:12px;line-height:1.45;color:var(--muted)}
 .dr-rule .ic{flex:none;width:14px;height:14px;margin-top:2px}
 .fee{display:inline-flex;align-items:center;gap:6px}
-.fee .ic{width:16px;height:16px;color:var(--gold)}
+.fee .ic{width:16px;height:16px;color:var(--ticket)}
 .fee b{display:inline-flex;align-items:center;gap:4px}
+.fee b:has(.tk){color:var(--ticket)}
 .meta .fee b,.fee b{color:var(--gold)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;color:#fff;background:var(--blue-lo)}
 .badge .ic{width:18px;height:18px}
