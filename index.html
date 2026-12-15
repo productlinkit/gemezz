@@ -47,7 +47,7 @@ function HeroCard(c) {
     <div class="hero-top"><span class="pills">${live ? `<span class="live-pill">${t('home.live')}</span>` : ''}${MyRank(c)}</span><span class="period-pill">${t('period.' + c.period)}</span></div>
     <div class="hero-body">
       <h2>${esc(tl(c.title))}</h2>
-      <div class="meta"><p class="mrow"><span>${t("common.range", { a: fmtDay(c.startsAt), b: fmtDay(c.endsAt) })}</span>${EntryFee(c)}</p>
+      <div class="meta"><p class="mrow"><span>${t("common.range", { a: fmtDay(c.startsAt), b: fmtDay(c.endsAt) })}</span></p>
         <p>${t("home.prize")}: <b>${esc(tl(c.prize))}</b></p></div>
       <div class="hero-foot">
         ${Countdown(live ? c.endsAt : c.startsAt, live ? t("home.endsIn") : t("home.startsIn"))}

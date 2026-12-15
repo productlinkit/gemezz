@@ -29,7 +29,7 @@ function render(tb) {
   $('#list').innerHTML = items.length
     ? items.map(c => `<article class="card comp-card"><div class="winner-top"><img src="${c.img}" alt=""><div>
         ${tb === 'current' ? `<span class="tag live">${t('home.live')}</span> ` : ''}<span class="tag">${t('period.' + c.period)}</span> ${MyRank(c)}
-        <h3>${esc(tl(c.title))}</h3><p>${t('common.range', { a: fmtDay(c.startsAt, true), b: fmtDay(c.endsAt, true) })}</p><p>${EntryFee(c)}</p>
+        <h3>${esc(tl(c.title))}</h3><p>${t('common.range', { a: fmtDay(c.startsAt, true), b: fmtDay(c.endsAt, true) })}</p>
         </div></div>
         ${tb === 'finish' ? '' : Countdown(tb === 'current' ? c.endsAt : c.startsAt, tb === 'current' ? t('home.endsIn') : t('home.startsIn'), 'sm')}
         ${tb === 'current' ? `<button class="btn-gold" data-play="${c.gameIds[0]}">${ICON('play')}${t('home.playNow')}</button>` : ''}</article>`).join('')

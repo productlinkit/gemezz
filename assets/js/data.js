@@ -12,9 +12,8 @@ const GAME_ICON = f => A('assets/upload/games_image/icon_' + f);
 
 // Demo session (prototype only; the real app gets this from the login session / API).
 // ?guest=1 shows the logged-out experience, ?guest=0 logs the demo player back in.
-// USER.point = Points (daily reward, leaderboard, rewards); USER.tickets = tickets for competition entry fees (demo balance)
 const USER = (() => {
-  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, tickets: 3, win: 12, lose: 7, level: 28, avatar: 'fox',
+  const base = { id: 'demo-user-001', name: 'Aung Ko Ko', loggedIn: true, point: 1250, win: 12, lose: 7, level: 28, avatar: 'fox',
     // Demo: the player already owns all badges and two frames (Top 10 frame stays locked to show a locked item), so equipping can be tried right away.
     unlocked: ['week_warrior', 'monthly_legend', 'champion', 'top10', 'gold_frame', 'champion_frame'],
     frameEq: 'gold_frame', badgesEq: ['week_warrior', 'champion'], pins: [1, 2, 3] };
@@ -169,7 +168,6 @@ const COMPETITIONS = {
     title: { en: 'Sport Week Cup', my: 'အားကစား ရက်သတ္တပတ် ဖလား' },
     entry: { en: 'Free for subscribers, unlimited plays', my: 'စာရင်းသွင်းသူများ အခမဲ့၊ အကန့်အသတ်မရှိ ကစားနိုင်' },
     prize: { en: 'Top 3 share 10,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 10,000 ခွဲဝေ' },
-    entryTickets: 0,   // Gemezz tickets to join; 0 = free. [TO CONFIRM: fee amount]
     myRank: 4,     // the logged-in player's position; null if they haven't played yet. Demo value, comes from the backend.
     gameIds: gamesByName(['Hoop Star HD', 'Urban Soccer', 'Tennis Open 2022', 'Basketball']).map(g => g.id),
     img: SHOTS['Hoop Star HD'][1], game: 'Hoop Star HD',
@@ -177,9 +175,8 @@ const COMPETITIONS = {
   }, {
     id: 103, period: 'Daily',
     title: { en: 'Puzzle Daily Challenge', my: 'ပဟေဠိ နေ့စဉ် စိန်ခေါ်ပွဲ' },
-    entry: { en: '1 ticket per entry', my: 'တစ်ကြိမ်ဝင်လျှင် လက်မှတ် 1 စောင်' },
+    entry: { en: 'Free for subscribers', my: 'စာရင်းသွင်းသူများ အခမဲ့' },
     prize: { en: 'Top 3 share 2,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 2,000 ခွဲဝေ' },
-    entryTickets: 1,   // demo of a ticket-paid tournament. [TO CONFIRM: fee amount]
     myRank: 12,
     gameIds: gamesByName(['Tetris', 'Color Maze', 'blockit']).map(g => g.id),
     img: gamesByName(['Tetris'])[0].icon, game: 'Tetris',
@@ -190,7 +187,6 @@ const COMPETITIONS = {
     title: { en: 'Racing Rush', my: 'ပြိုင်ကား အပြေးပြိုင်ပွဲ' },
     entry: { en: 'Free for subscribers', my: 'စာရင်းသွင်းသူများ အခမဲ့' },
     prize: { en: 'Top 3 share 3,000 points', my: 'ထိပ်တန်း ၃ ဦး ပွိုင့် 3,000 ခွဲဝေ' },
-    entryTickets: 0,   // [TO CONFIRM: fee amount]
     myRank: null,
     gameIds: gamesByName(['Kart Racing Pro', 'Moto Fury']).map(g => g.id),
     img: gamesByName(['Kart Racing Pro'])[0].icon, game: 'Kart Racing Pro',

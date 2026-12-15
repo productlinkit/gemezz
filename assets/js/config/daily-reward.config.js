@@ -22,7 +22,6 @@ const DAILY_REWARD_CONFIG = {
     14: { points: 20, frame: 'gold_frame' },   // [TO CONFIRM: frame design]
     30: { points: 50, badge: 'monthly_legend' },
   },
-  // [TO CONFIRM with Rizal] a ticket on some days (e.g. Day 3) so the reward can be used to join competitions.
 
   // Streak reset and recovery. U9 has not defined these. [TO CONFIRM: reset/recovery rules]
   // graceDays: days in a row a player may miss and keep the streak. 0 = missing one day resets to Day 1.

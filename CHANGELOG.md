@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15: No ticket system
+
+- Tournament entry fees in tickets are removed: no "Entry fee" line on Home or Competition cards, no `entryTickets` in `assets/js/data.js`, no `comp.fee` / `comp.tickets` strings, no ticket icon. Every tournament is free to join. The "ticket on some days" daily reward idea is dropped too.
+- The ticket balance is removed as well: the header and Profile show Points only. No `USER.tickets`, no `common.tickets` string, no teal `--ticket` colour. Points keep the gold star icon.
+
 ## 2026-12-15: Points and tickets look different
 
 - Points used a gold ticket icon, the same shape as the competition ticket (entry fee), so the two were easy to mix up. Points are now a gold star (`PT()` in `assets/js/app.js`), still no coin. This covers the header balance, daily reward, claim pop-up, rules table, leaderboard, winners podium, reward prices and profile.

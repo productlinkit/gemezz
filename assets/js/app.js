@@ -48,11 +48,10 @@ const ICON_PATHS = {
   camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
   frame: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2 2.9-3 5-3s3.8 1 5 3"/>',
-  ticket: '<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v1h18v-1a2 2 0 0 1 0-4 2 2 0 0 1 0-4V7H3z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
 };
 const ICON = (name, cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
-// Points icon: a gold star, so Points never look like competition tickets (ICON('ticket')) and there is still no coin
+// Points icon: a gold star (no coins)
 const PT = (cls = '') => `<svg class="pt ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="pt-body" d="M12 2.2l2.95 6 6.6.95-4.78 4.66 1.13 6.57L12 17.27l-5.9 3.11 1.13-6.57L2.45 9.15l6.6-.95Z"/><circle class="pt-star" cx="9.4" cy="9.9" r="1.35"/></svg>`;
 
 /* ---------- Language switch: both languages visible, the current one highlighted ---------- */
@@ -61,9 +60,6 @@ const LangSwitch = () => `<div class="lang-seg" role="group" aria-label="${t('pf
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) setLang(b.dataset.lang);
 });
-
-// Competition entry fee in Gemezz tickets. 0 = free. [TO CONFIRM: fee amount]
-const EntryFee = c => `<span class="fee">${t('comp.fee')}: <b>${c.entryTickets ? ICON('ticket', 'tk') + t('comp.tickets', { n: c.entryTickets }) : t('comp.free')}</b></span>`;
 
 // "My rank #4" on tournament cards; nothing for guests or players without a score yet
 const MyRank = c => USER.loggedIn && c.myRank ? `<span class="rank-pill">${ICON('podium')}${t('comp.myRank', { n: c.myRank })}</span>` : '';
@@ -79,7 +75,7 @@ function Shell({ nav = null, back = null, title = '', bottomNav = true, float = 
     <div class="head-right">
       ${LangSwitch()}
       ${USER.loggedIn
-        ? `<a href="${ROUTES.profile}" class="points-pill">${PT()}<span class="sr-only">${t('common.points')}</span><b id="hdrPoints">${fmt(USER.point)}</b><span class="pill-sep" aria-hidden="true"></span>${ICON('ticket', 'tk')}<span class="sr-only">${t('common.tickets')}</span><b id="hdrTickets">${fmt(USER.tickets || 0)}</b></a>
+        ? `<a href="${ROUTES.profile}" class="points-pill">${PT()}<span class="sr-only">${t('common.points')}</span><b id="hdrPoints">${fmt(USER.point)}</b></a>
            <a href="${ROUTES.profile}" class="avatar-btn" aria-label="${t('nav.profile')}"><span${USER.avatar && window.Avatar ? ' class="has-av"' : ''}>${USER.avatar && window.Avatar ? Avatar(USER.avatar) : esc(initials)}</span></a>`
         : `<a href="${ROUTES.login}" class="btn-gold sm">${t('auth.login')}</a>`}
     </div>
