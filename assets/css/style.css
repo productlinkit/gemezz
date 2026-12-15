@@ -54,8 +54,8 @@ html[lang="my"] h1,html[lang="my"] h2,html[lang="my"] h3{font-family:var(--font)
 
 /* ---------- Coin token (Points) ---------- */
 .pt{display:inline-block;flex:none;width:20px;height:20px}
-.pt .pt-body{fill:var(--gold);stroke:var(--gold-lo);stroke-width:1}
-.pt .pt-star{fill:var(--gold-lo)}
+.pt .pt-body{fill:var(--gold);stroke:var(--gold-lo);stroke-width:1.2;stroke-linejoin:round}
+.pt .pt-star{fill:#fff;opacity:.6}
 .pt.sm{width:16px;height:16px}
 .pt.xl{width:88px;height:88px;filter:drop-shadow(0 5px 0 var(--gold-lo))}
 
@@ -694,6 +694,8 @@ html[lang="my"] .auth-collage p{font-family:var(--font);font-size:16px;line-heig
 .burst-coin,.burst-spark{position:absolute;width:16px;height:11px;margin:-6px 0 0 -8px;border-radius:3px;background:var(--gold);
   box-shadow:inset 0 0 0 3px #ffe08a,inset 0 0 0 4px var(--gold-lo);animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
 .burst-spark{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:none}
+/* Points fly as small stars, the same shape as the Points icon */
+.burst-coin{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,62% 36%,100% 38%,69% 60%,80% 96%,50% 74%,20% 96%,31% 60%,0 38%,38% 36%)}
 @keyframes burst{
   0%{transform:translate(0,0) scale(.4);opacity:1}
   45%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:1}

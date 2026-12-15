@@ -52,8 +52,8 @@ const ICON_PATHS = {
 };
 const ICON = (name, cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
-// Points icon: a gold ticket with a star (Gemezz Points/tickets; no coins)
-const PT = (cls = '') => `<svg class="pt ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="pt-body" d="M4 5h16a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5V7a2 2 0 0 1 2-2z"/><path class="pt-star" d="M12 8L13.03 10.58L15.8 10.76L13.66 12.54L14.35 15.24L12 13.75L9.65 15.24L10.34 12.54L8.2 10.76L10.97 10.58Z"/></svg>`;
+// Points icon: a gold star, so Points never look like competition tickets (ICON('ticket')) and there is still no coin
+const PT = (cls = '') => `<svg class="pt ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="pt-body" d="M12 2.2l2.95 6 6.6.95-4.78 4.66 1.13 6.57L12 17.27l-5.9 3.11 1.13-6.57L2.45 9.15l6.6-.95Z"/><circle class="pt-star" cx="9.4" cy="9.9" r="1.35"/></svg>`;
 
 /* ---------- Language switch: both languages visible, the current one highlighted ---------- */
 const LangSwitch = () => `<div class="lang-seg" role="group" aria-label="${t('pf.language')}">${[['en', 'EN'], ['my', 'မြန်မာ']]

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15: Points and tickets look different
+
+- Points used a gold ticket icon, the same shape as the competition ticket (entry fee), so the two were easy to mix up. Points are now a gold star (`PT()` in `assets/js/app.js`), still no coin. This covers the header balance, daily reward, claim pop-up, rules table, leaderboard, winners podium, reward prices and profile.
+- Tickets keep the ticket icon (`ICON('ticket')`), used for competition entry fees.
+- The points burst after claiming flies as small stars instead of small tickets.
+
 ## 2026-12-07: Profile: one Edit profile page (avatar, frames, badges, pinned games)
 
 - Edit Profile and Customize are merged into one page, `edit-profile.html` (the separate `avatar.html` and `customize.html` are gone). Profile has a single "Edit profile" button. The page has a live preview, the username, and four tabs: Avatar, Frames, Badges, Games. Everything except the username saves on tap. Username is 3 to 16 letters, numbers or underscores (`CUSTOMIZE.username`).
